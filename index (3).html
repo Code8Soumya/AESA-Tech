@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AESA TECH — Get your house plan</title>
+<meta name="description" content="AESA TECH — engineering innovation solution. Tell us about your plot in a few simple steps and our engineers will call you." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --red:#E11D2E; --red-dark:#B91624; --red-soft:#FDECEE;
+    --ink:#111827; --ink-2:#374151; --muted:#6B7280; --line:#E5E7EB; --bg:#F7F7F8; --card:#FFFFFF;
+    --green:#15803D; --green-soft:#DCFCE7; --amber:#B45309; --amber-soft:#FEF3C7; --blue:#1D4ED8; --blue-soft:#DBEAFE;
+    --radius:14px; --shadow:0 1px 2px rgba(17,24,39,.05),0 8px 24px -12px rgba(17,24,39,.12);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  input,select,textarea{font:inherit;color:inherit}
+  h1,h2,h3,h4{margin:0 0 .4em;line-height:1.2;letter-spacing:-.01em}
+  h1{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800}
+  h2{font-size:1.5rem;font-weight:700}
+  h3{font-size:1.1rem;font-weight:600}
+  p{margin:0 0 .9em}
+  .muted{color:var(--muted)}
+  .small{font-size:.86rem}
+  .container{max-width:1120px;margin:0 auto;padding:0 20px}
+  .narrow{max-width:760px}
+
+  /* Demo ribbon */
+  .ribbon{background:var(--ink);color:#fff;font-size:.8rem;text-align:center;padding:6px 12px}
+  .ribbon button{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:6px;padding:2px 8px;margin-left:10px;font-size:.75rem}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+  .logo{display:flex;flex-direction:column;line-height:1}
+  .logo .word{font-weight:800;font-size:1.35rem;letter-spacing:.12em}
+  .logo .word .s{color:var(--red)}
+  .logo .tag{font-size:.62rem;letter-spacing:.14em;text-transform:lowercase;color:var(--muted);margin-top:4px}
+  .links{display:flex;gap:4px;align-items:center}
+  .links a{padding:8px 12px;border-radius:8px;font-size:.92rem;font-weight:500;color:var(--ink-2)}
+  .links a:hover,.links a.active{background:var(--bg);color:var(--ink)}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+  @media (max-width:860px){
+    .links{display:none;position:absolute;top:66px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:10px 16px 16px;border-bottom:1px solid var(--line)}
+    .links.open{display:flex}
+    .menu-btn{display:block}
+  }
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:11px 18px;font-weight:600;border:1px solid transparent;transition:.15s;white-space:nowrap}
+  .btn-primary{background:var(--red);color:#fff}
+  .btn-primary:hover{background:var(--red-dark)}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{background:var(--bg)}
+  .btn-sm{padding:7px 12px;font-size:.86rem;border-radius:8px}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+  .btn-block{width:100%}
+
+  /* Cards & layout */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .grid{display:grid;gap:18px}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-4{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:860px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+  .section{padding:56px 0}
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .between{justify-content:space-between}
+  .stack>*+*{margin-top:14px}
+
+  /* Hero */
+  .hero{padding:70px 0 40px}
+  .hero .eyebrow{display:inline-block;background:var(--red-soft);color:var(--red);font-weight:600;font-size:.78rem;padding:5px 10px;border-radius:999px;letter-spacing:.04em;margin-bottom:16px}
+  .hero p.lead{font-size:1.15rem;color:var(--ink-2);max-width:620px}
+  .steps-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+  @media (max-width:860px){.steps-strip{grid-template-columns:1fr 1fr}}
+  .step-tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+  .step-tile .n{width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;margin-bottom:10px}
+
+  /* Forms */
+  label.lbl{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
+  .hint{font-size:.8rem;color:var(--muted);margin-top:5px}
+  .input,select.input,textarea.input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fff;outline:none;transition:.15s}
+  .input:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(17,24,39,.08)}
+  .input.err{border-color:var(--red);box-shadow:0 0 0 3px rgba(225,29,46,.12)}
+  .field{margin-bottom:18px}
+  .err-msg{color:var(--red);font-size:.8rem;margin-top:5px;display:none}
+  .field.has-err .err-msg{display:block}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 16px;font-weight:600;min-width:52px;text-align:center;transition:.12s}
+  .chip:hover{border-color:var(--ink)}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;cursor:pointer;transition:.12s}
+  .opt:hover{border-color:#9CA3AF}
+  .opt.on{border-color:var(--red);background:var(--red-soft)}
+  .opt input{margin-top:3px;accent-color:var(--red)}
+  .opt .t{font-weight:600;font-size:.95rem}
+  .opt .d{font-size:.8rem;color:var(--muted)}
+  .opt .pr{margin-left:auto;font-weight:600;white-space:nowrap}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:.9rem}
+  .check input{margin-top:3px;accent-color:var(--red)}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .seg button{border:0;background:#fff;padding:9px 14px;font-weight:600}
+  .seg button.on{background:var(--ink);color:#fff}
+
+  /* Wizard */
+  .wizard{display:grid;grid-template-columns:1fr 320px;gap:22px;align-items:start}
+  @media (max-width:900px){.wizard{grid-template-columns:1fr}.side{position:static!important}}
+  .side{position:sticky;top:84px}
+  .progress{height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin:6px 0 24px}
+  .progress>div{height:100%;background:var(--red);transition:width .3s}
+  .stepper{display:flex;gap:6px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
+  .stepper span{padding:4px 8px;border-radius:6px;background:#fff;border:1px solid var(--line)}
+  .stepper span.cur{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .stepper span.done{color:var(--green);border-color:#BBF7D0;background:var(--green-soft)}
+  .wiz-nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+  .line-items{width:100%;border-collapse:collapse;font-size:.92rem}
+  .line-items td{padding:7px 0;border-bottom:1px dashed var(--line)}
+  .line-items td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  .line-items tr.total td{border-bottom:0;font-weight:800;font-size:1.1rem;padding-top:12px}
+  .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .photo{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+  .photo img{width:100%;height:100%;object-fit:cover}
+  .photo button{position:absolute;top:6px;right:6px;background:rgba(17,24,39,.75);color:#fff;border:0;border-radius:6px;width:24px;height:24px;line-height:1}
+  .dropzone{border:2px dashed var(--line);border-radius:12px;padding:26px;text-align:center;background:#fff;cursor:pointer;transition:.15s}
+  .dropzone:hover{border-color:var(--ink)}
+  .dropzone input{display:none}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:600}
+  .pill.ok{background:var(--green-soft);color:var(--green)}
+  .pill.warn{background:var(--amber-soft);color:var(--amber)}
+  .pill.info{background:var(--blue-soft);color:var(--blue)}
+  .pill.red{background:var(--red-soft);color:var(--red)}
+  .pill.gray{background:#F3F4F6;color:var(--ink-2)}
+
+  /* Tables */
+  table.tbl{width:100%;border-collapse:collapse;font-size:.9rem}
+  .tbl th,.tbl td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .tbl th{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+  .tbl tr:hover td{background:#FAFAFA}
+  .tbl-wrap{overflow:auto}
+  .kpi{padding:18px}
+  .kpi .v{font-size:1.7rem;font-weight:800;letter-spacing:-.02em}
+  .kpi .l{font-size:.8rem;color:var(--muted)}
+
+  /* Admin layout */
+  .admin{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start}
+  @media (max-width:860px){.admin{grid-template-columns:1fr}}
+  .side-nav a{display:block;padding:9px 12px;border-radius:8px;font-size:.92rem;color:var(--ink-2)}
+  .side-nav a.active{background:var(--ink);color:#fff}
+
+  /* Timeline */
+  .timeline{list-style:none;margin:0;padding:0}
+  .timeline li{position:relative;padding:0 0 16px 24px;border-left:2px solid var(--line);margin-left:6px}
+  .timeline li:before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--line)}
+  .timeline li.on{border-color:var(--red)}
+  .timeline li.on:before{background:var(--red)}
+  .timeline li:last-child{border-color:transparent}
+
+  /* Misc */
+  .notice{border-left:3px solid var(--red);background:var(--red-soft);padding:12px 14px;border-radius:0 10px 10px 0;font-size:.9rem}
+  .notice.blue{border-color:var(--blue);background:var(--blue-soft)}
+  .notice.green{border-color:var(--green);background:var(--green-soft)}
+  details{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+  details+details{margin-top:8px}
+  summary{font-weight:600;cursor:pointer}
+  details p{margin:10px 0 0;color:var(--ink-2);font-size:.92rem}
+  footer{border-top:1px solid var(--line);padding:30px 0;margin-top:60px;background:#fff}
+  footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:20px;font-size:.88rem}
+  @media (max-width:860px){footer .cols{grid-template-columns:1fr 1fr}}
+  footer a{display:block;color:var(--ink-2);padding:3px 0}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:60;box-shadow:var(--shadow)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .prose{max-width:760px}
+  .prose h3{margin-top:22px}
+  .prose p{color:var(--ink-2)}
+  .fade{animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+</style><style>
+  .big-check{width:64px;height:64px;border-radius:50%;background:var(--green-soft);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 14px}
+  .tracker{display:flex;gap:0;align-items:flex-start;justify-content:space-between;margin:10px 0 4px}
+  .tracker .st{flex:1;text-align:center;position:relative;font-size:.74rem;color:var(--muted)}
+  .tracker .st .dot{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--line);margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;position:relative;z-index:1}
+  .tracker .st:not(:last-child):after{content:"";position:absolute;top:11px;left:50%;width:100%;height:2px;background:var(--line)}
+  .tracker .st.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+  .tracker .st.done:after{background:var(--green)}
+  .tracker .st.cur .dot{border-color:var(--red);color:var(--red)}
+  .tracker .st.cur{color:var(--ink);font-weight:600}
+  .act{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;font-size:.8rem;font-weight:600;border:1px solid var(--line);background:#fff}
+  .act.wa{background:#25D366;color:#fff;border-color:#25D366}
+  .act.call{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .qcard{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;margin-bottom:10px}
+  .qcard .qh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .mini{padding:7px 9px;font-size:.88rem}
+  .optrow{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .optrow .input{flex:1}
+  .iconbtn{border:1px solid var(--line);background:#fff;border-radius:7px;width:30px;height:30px;line-height:1;font-size:.9rem}
+  .tag-new{background:var(--red);color:#fff;font-size:.65rem;padding:2px 6px;border-radius:999px;margin-left:6px;vertical-align:middle}
+  .draft-bar{height:5px;background:var(--line);border-radius:999px;overflow:hidden;width:90px;display:inline-block;vertical-align:middle}
+  .draft-bar>div{height:100%;background:var(--amber)}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Demo build for client review — sign-in, notifications and data are simulated and saved in this browser only.
+  <button onclick="resetDemo()">Reset demo data</button></div>
+
+<header>
+  <div class="container nav">
+    <a href="#/" class="logo" aria-label="AESA TECH home">
+      <span class="word">AE<span class="s">S</span>A TECH</span>
+      <span class="tag">engineering innovation solution</span>
+    </a>
+    <button class="menu-btn" onclick="document.getElementById('links').classList.toggle('open')">Menu</button>
+    <nav class="links" id="links"></nav>
+  </div>
+</header>
+
+<main id="app" class="container"></main>
+
+<footer>
+  <div class="container cols">
+    <div>
+      <div class="logo" style="margin-bottom:8px"><span class="word" style="font-size:1.1rem">AE<span class="s">S</span>A TECH</span><span class="tag">engineering innovation solution</span></div>
+      <p class="muted small">Tell us about your plot in five minutes. Our engineers call you back with a plan tailored to your land.</p>
+    </div>
+    <div><strong class="small">Product</strong><a href="#/start">Start your request</a><a href="#/service-areas">Service areas</a><a href="#/requests">Track my request</a></div>
+    <div><strong class="small">Company</strong><a href="#/support">Help &amp; support</a><a href="#/terms">Terms &amp; conditions</a><a href="#/privacy">Privacy policy</a></div>
+    <div><strong class="small">Owner</strong><a href="#/admin">Admin dashboard (demo)</a><span class="muted small" style="display:block;margin-top:8px">© <span id="yr"></span> AESA TECH</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   AESA TECH — single-file demo (v0.2, lead generation)
+   Mirrors docs/00-ARCHITECTURE-BRIEF.md v0.2: leads/{uid}, requests/{id},
+   config/pricing, config/formOptions, config/content, servicePincodes.
+   ========================================================= */
+const KEY = 'aesa_demo_v2';
+const STATUS = {
+  NEW_SIGNUP:         { l:'Signed up',           c:'red'  },
+  FORM_IN_PROGRESS:   { l:'Form in progress',    c:'warn' },
+  SUBMITTED:          { l:'Submitted',           c:'info' },
+  CONTACTED:          { l:'Contacted',           c:'info' },
+  IN_DISCUSSION:      { l:'In discussion',       c:'info' },
+  DESIGN_IN_PROGRESS: { l:'Design in progress',  c:'info' },
+  DELIVERED:          { l:'Delivered',           c:'ok'   },
+  CLOSED:             { l:'Closed',              c:'gray' },
+  NOT_INTERESTED:     { l:'Not interested',      c:'gray' },
+};
+const TRACK = ['SUBMITTED','CONTACTED','IN_DISCUSSION','DESIGN_IN_PROGRESS','DELIVERED','CLOSED'];
+const ADMIN_NEXT = {
+  NEW_SIGNUP:['CONTACTED','NOT_INTERESTED'], FORM_IN_PROGRESS:['CONTACTED','NOT_INTERESTED'],
+  SUBMITTED:['CONTACTED','NOT_INTERESTED'], CONTACTED:['IN_DISCUSSION','NOT_INTERESTED'], IN_DISCUSSION:['DESIGN_IN_PROGRESS','NOT_INTERESTED'],
+  DESIGN_IN_PROGRESS:['DELIVERED','NOT_INTERESTED'], DELIVERED:['CLOSED','DESIGN_IN_PROGRESS'], CLOSED:[], NOT_INTERESTED:['CONTACTED'] };
+const CHANNEL = { email:'Email', whatsapp:'WhatsApp', in_person:'In person', other:'Other' };
+const QTYPES = { single:'Single choice', multi:'Multiple choice', text:'Short text', number:'Number', yesno:'Yes / No' };
+
+function defaults(){
+  const now = Date.now(), d = n => now - n*864e5, h = n => now - n*36e5;
+  const opts = (arr, labelFn) => arr.map((v,i)=>({ value:v, label: labelFn? labelFn(v): String(v), active:true, order:i }));
+  return {
+    user:null, counter:3,
+    pricing:{ version:1, currency:'INR', showPrices:true, flat:{ '2':8999, '3':12999 }, addons:{}, onsiteVisitFee:null,
+      disclaimer:'Indicative price. The final quote is shared by our team after we understand your requirements.' },
+    form:{
+      version:1,
+      bhkOptions: opts([1,2,3,4,5], v=>`${v} BHK`),
+      toiletOptions: opts([1,2,3,4,5]),
+      floorOptions: [ {value:1,label:'Ground only',active:true,order:0},{value:2,label:'G+1',active:true,order:1},{value:3,label:'G+2',active:true,order:2},{value:4,label:'G+3',active:false,order:3} ],
+      facingOptions: opts(['East','West','North','South','North-East','North-West','South-East','South-West']),
+      styleOptions: opts(['Modern','Contemporary','Traditional','No preference']),
+      addons:[
+        { code:'car_parking', label:'Car parking', description:'Covered parking for 1 car', active:true, order:0 },
+        { code:'pooja_room', label:'Pooja room', description:'Dedicated prayer space', active:true, order:1 },
+        { code:'balcony', label:'Balcony', description:'Per-floor balcony', active:true, order:2 },
+        { code:'terrace_garden', label:'Terrace garden', description:'Terrace layout with planters', active:true, order:3 },
+        { code:'servant_room', label:'Utility / servant room', description:'With attached toilet', active:true, order:4 },
+        { code:'study_room', label:'Study / home office', description:'Quiet room with natural light', active:true, order:5 },
+        { code:'vastu', label:'Vastu compliance', description:'Orientation and room placement per vastu', active:true, order:6 },
+        { code:'rental_unit', label:'Separate rental unit', description:'Independent unit with own entrance', active:false, order:7 },
+      ],
+      extraQuestions:[
+        { id:'budget', label:'Approximate construction budget', helpText:'Helps us suggest suitable materials and spans', type:'single', required:false, active:true, order:0, step:'requirements',
+          options:[{value:'<20L',label:'Under ₹20 lakh'},{value:'20-40L',label:'₹20–40 lakh'},{value:'40-75L',label:'₹40–75 lakh'},{value:'75L-1.5Cr',label:'₹75 lakh – 1.5 crore'},{value:'>1.5Cr',label:'Above ₹1.5 crore'}] },
+        { id:'start', label:'When do you plan to start construction?', type:'single', required:true, active:true, order:1, step:'requirements',
+          options:[{value:'1m',label:'Within 1 month'},{value:'3m',label:'1–3 months'},{value:'6m',label:'3–6 months'},{value:'later',label:'Later / not sure'}] },
+        { id:'family', label:'How many family members will live here?', type:'number', required:false, active:true, order:2, step:'requirements' },
+        { id:'drawings', label:'Do you already have any drawings or a sketch?', type:'yesno', required:false, active:true, order:3, step:'requirements' },
+        { id:'priorities', label:'What matters most to you?', type:'multi', required:false, active:true, order:4, step:'requirements',
+          options:[{value:'light',label:'Natural light'},{value:'ventilation',label:'Ventilation'},{value:'privacy',label:'Privacy'},{value:'cost',label:'Low construction cost'},{value:'vastu',label:'Vastu'}] },
+      ],
+      photoMin:2, photoMax:3,
+    },
+    pincodes:[
+      { pincode:'560001', city:'Bengaluru', state:'Karnataka', active:true },
+      { pincode:'560034', city:'Bengaluru', state:'Karnataka', active:true },
+      { pincode:'560100', city:'Bengaluru', state:'Karnataka', active:true },
+      { pincode:'500001', city:'Hyderabad', state:'Telangana', active:true },
+      { pincode:'500081', city:'Hyderabad', state:'Telangana', active:true },
+      { pincode:'411001', city:'Pune', state:'Maharashtra', active:true },
+      { pincode:'600001', city:'Chennai', state:'Tamil Nadu', active:false },
+    ],
+    content:{
+      support:{ contactName:'Support Desk', phone:'+91 98765 43210', whatsapp:'919876543210', email:'support@aesatech.com', hours:'Mon–Sat, 10:00–19:00 IST' },
+      thankYou:{ title:'Thank you! We have received your request.', message:'One of our engineers will call you to discuss your plot and requirements. Your plan will be shared with you by email or WhatsApp.', responseTimeHours:24 },
+      terms:`# Terms & Conditions\n\nPlaceholder text for client review. Replace with the final legal copy.\n\n## 1. Service\nAESA TECH prepares residential house plans based on the land details, measurements and photographs provided by the customer. Quotes shown on the website are indicative; the final scope and price are confirmed by our team.\n\n## 2. Accuracy of information\nThe customer is responsible for the accuracy of plot dimensions and orientation. Plans must be validated by a licensed engineer before construction.\n\n## 3. Communication\nBy submitting a request you agree to be contacted by phone, WhatsApp or email regarding your request.`,
+      privacy:`# Privacy Policy\n\nPlaceholder text. We collect your name, phone number, email, address and the land details and photographs you upload, solely to prepare a house plan proposal and to contact you about it. Data is stored on Google Cloud (Firebase) servers in India. You can request deletion of your account and data by contacting support. We never sell your data.`,
+      faqs:[
+        { q:'What happens after I submit?', a:'Our engineer calls you within 24 hours to discuss the plot and requirements, then shares a plan proposal by email or WhatsApp.' },
+        { q:'Is the price shown final?', a:'No, it is indicative for a standard 2 BHK or 3 BHK plan. The final quote depends on floors, add-ons and site conditions.' },
+        { q:'Is an onsite visit necessary?', a:'No. Most plans are prepared from your measurements and photos. Onsite visits are optional and available in listed pincodes.' },
+        { q:'Can I change my requirements later?', a:'Yes. Just tell our engineer during the call, or submit a new request.' },
+      ],
+    },
+    leads:{
+      'u-ravi':  { uid:'u-ravi', name:'Ravi Kumar', phone:'+91 98111 22233', email:'ravi@example.com', status:'DESIGN_IN_PROGRESS', requestIds:['AESA-202612-0001'], notes:[{by:'admin',at:d(3),text:'Called. Wants vastu-compliant east-facing plan. Budget ~₹45L.'}], nextFollowUpAt:d(-2), lastContactedAt:d(3), signedUpAt:d(5), lastSeenAt:d(1), source:{utm_source:'google'} },
+      'u-anitha':{ uid:'u-anitha', name:'Anitha S', phone:'+91 99887 76655', email:'anitha@example.com', status:'DELIVERED', requestIds:['AESA-202612-0002'], notes:[], lastContactedAt:d(9), signedUpAt:d(12), lastSeenAt:d(2), source:{utm_source:'instagram'} },
+      'u-mohan': { uid:'u-mohan', name:'', phone:'+91 97000 11122', email:'', status:'FORM_IN_PROGRESS', requestIds:[], notes:[], signedUpAt:h(6), lastSeenAt:h(5), source:{utm_source:'whatsapp'},
+        draft:{ step:3, contact:{ name:'Mohan Reddy', phone:'+91 97000 11122', email:'', address:'Plot 22, Miyapur', pincode:'500049' }, onsite:{checked:true,serviceable:false,requested:false}, land:{length:'',width:'',unit:'ft',facing:'',roadWidthFt:'',plotShape:'Rectangular',notes:'',photos:[]}, requirements:{bhk:null,toilets:null,floors:null,style:null,addons:[],answers:{}}, agree:false } },
+      'u-priya': { uid:'u-priya', name:'', phone:'+91 96555 44433', email:'', status:'NEW_SIGNUP', requestIds:[], notes:[], signedUpAt:h(2), lastSeenAt:h(2), source:{utm_source:'direct'} },
+    },
+    requests:[
+      { requestId:'AESA-202612-0001', uid:'u-ravi', status:'DESIGN_IN_PROGRESS',
+        contact:{ name:'Ravi Kumar', phone:'+91 98111 22233', email:'ravi@example.com', address:'12, 4th Cross, Koramangala, Bengaluru', pincode:'560034' },
+        land:{ length:40, width:30, unit:'ft', areaSqft:1200, facing:'East', roadWidthFt:30, plotShape:'Rectangular', notes:'Corner plot', photos:[] },
+        requirements:{ bhk:3, toilets:3, floors:2, style:'Modern', addons:['car_parking','pooja_room','vastu'], answers:{ budget:'40-75L', start:'3m', family:5, drawings:false, priorities:['light','vastu'] } },
+        onsite:{ serviceable:true, requested:true }, indicativeQuote:null, deliveryLog:[],
+        notes:[{by:'admin',at:d(2),text:'Site photos reviewed. Ground floor layout in progress.',visibleToUser:true}],
+        timeline:[{status:'SUBMITTED',at:d(5)},{status:'CONTACTED',at:d(4)},{status:'IN_DISCUSSION',at:d(3)},{status:'DESIGN_IN_PROGRESS',at:d(2)}], submittedAt:d(5), createdAt:d(5) },
+      { requestId:'AESA-202612-0002', uid:'u-anitha', status:'DELIVERED',
+        contact:{ name:'Anitha S', phone:'+91 99887 76655', email:'anitha@example.com', address:'Plot 7, Gachibowli, Hyderabad', pincode:'500081' },
+        land:{ length:50, width:40, unit:'ft', areaSqft:2000, facing:'North', roadWidthFt:40, plotShape:'Rectangular', notes:'', photos:[] },
+        requirements:{ bhk:2, toilets:2, floors:1, style:'Contemporary', addons:['balcony'], answers:{ budget:'20-40L', start:'1m', drawings:true } },
+        onsite:{ serviceable:true, requested:false }, indicativeQuote:null,
+        deliveryLog:[{ id:'dl1', channel:'whatsapp', at:d(3), note:'Ground floor plan + front elevation PDF sent on WhatsApp.', link:'', by:'admin' },{ id:'dl2', channel:'email', at:d(3), note:'Same files emailed for records.', link:'', by:'admin' }],
+        notes:[], timeline:[{status:'SUBMITTED',at:d(12)},{status:'CONTACTED',at:d(11)},{status:'IN_DISCUSSION',at:d(10)},{status:'DESIGN_IN_PROGRESS',at:d(8)},{status:'DELIVERED',at:d(3)}], submittedAt:d(12), createdAt:d(12) },
+    ],
+  };
+}
+function seed(s){ s.requests.forEach(r=>{ if(!r.indicativeQuote) r.indicativeQuote = indicativeQuote(s.pricing, s.form, r.requirements, r.onsite); }); return s; }
+let S;
+function load(){ try{ const raw=localStorage.getItem(KEY); if(raw) return JSON.parse(raw); }catch(e){} return seed(defaults()); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast('Browser storage full — photos too large for the demo'); } }
+function resetDemo(){ if(confirm('Reset all demo data in this browser?')){ localStorage.removeItem(KEY); S=seed(defaults()); location.hash='#/'; render(); toast('Demo data reset'); } }
+
+/* ---------- helpers ---------- */
+const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const fmtDate = t => new Date(t).toLocaleDateString('en-IN',{ day:'numeric', month:'short', year:'numeric' });
+const fmtDT = t => new Date(t).toLocaleString('en-IN',{ day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
+const ago = t => { const m=Math.round((Date.now()-t)/6e4); if(m<60) return m+' min ago'; const h=Math.round(m/60); if(h<48) return h+' h ago'; return Math.round(h/24)+' d ago'; };
+const esc = s => String(s??'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const digits = p => String(p||'').replace(/\D/g,'').replace(/^(\d{10})$/,'91$1');
+const active = list => (list||[]).filter(o=>o.active).sort((a,b)=>(a.order??0)-(b.order??0));
+const lbl = (list,v) => (list.find(o=>String(o.value)===String(v))||{}).label ?? (v??'—');
+function md(src){ return src.split(/\n{2,}/).map(b=>{ b=b.trim(); if(b.startsWith('## ')) return `<h3>${esc(b.slice(3))}</h3>`; if(b.startsWith('# ')) return `<h2>${esc(b.slice(2))}</h2>`; return `<p>${esc(b)}</p>`; }).join(''); }
+function pill(st){ const s=STATUS[st]||{l:st,c:'gray'}; return `<span class="pill ${s.c}">${s.l}</span>`; }
+function callBtns(phone, text, small){ const d=digits(phone); return `<a class="act call" href="tel:+${d}">📞 Call</a> <a class="act wa" href="https://wa.me/${d}?text=${encodeURIComponent(text||'Hi, this is AESA TECH regarding your house plan request.')}" target="_blank" rel="noopener">WhatsApp</a>`; }
+function areaSqft(l){ return (l.length&&l.width) ? Math.round(l.length*l.width*(l.unit==='m'?10.7639:1)) : 0; }
+
+/* ---------- indicative price (brief §9; shared pricing.ts in production) ---------- */
+function indicativeQuote(pricing, form, req, onsite){
+  if(!pricing.showPrices) return { shown:false, currency:'INR', lineItems:[], total:null, isCustomQuote:false, pricingVersion:pricing.version, computedAt:Date.now() };
+  const bhkLabel = lbl(form.bhkOptions, req.bhk);
+  const flat = req.bhk!=null ? pricing.flat[String(req.bhk)] : undefined;
+  if(flat===undefined) return { shown:true, currency:'INR', lineItems:[{code:'base',label:`${bhkLabel} plan`,amount:null}], total:null, isCustomQuote:true, pricingVersion:pricing.version, computedAt:Date.now() };
+  const items=[{code:'base',label:`${bhkLabel} plan`,amount:flat}];
+  (req.addons||[]).forEach(c=>{ if(pricing.addons[c]!=null) items.push({code:c,label:lbl(form.addons.map(a=>({value:a.code,label:a.label})),c),amount:pricing.addons[c]}); });
+  if(onsite&&onsite.requested&&pricing.onsiteVisitFee!=null) items.push({code:'onsite',label:'Onsite visit',amount:pricing.onsiteVisitFee});
+  return { shown:true, currency:'INR', lineItems:items, total:items.reduce((a,b)=>a+b.amount,0), isCustomQuote:false, pricingVersion:pricing.version, computedAt:Date.now() };
+}
+
+/* ---------- leads (D1: lead created at sign-in) ---------- */
+function lead(){ return S.user ? S.leads[S.user.uid] : null; }
+function upsertLead(u){ let L=S.leads[u.uid]; const now=Date.now();
+  if(!L){ L={ uid:u.uid, name:u.name||'', phone:u.phone||'', email:u.email||'', status:'NEW_SIGNUP', requestIds:[], notes:[], signedUpAt:now, lastSeenAt:now, source:{utm_source:'demo'}, notifiedOwnerAt:now }; S.leads[u.uid]=L; save(); toast('New lead created — owner notified by email (demo)'); }
+  else { L.lastSeenAt=now; if(u.name&&!L.name) L.name=u.name; if(u.email&&!L.email) L.email=u.email; save(); } return L; }
+function touchLead(){ const L=lead(); if(L){ L.lastSeenAt=Date.now(); } }
+function syncLeadFromDraft(){ const L=lead(); if(!L) return; const d=L.draft; if(!d) return; if(d.contact.name) L.name=d.contact.name; if(d.contact.email) L.email=d.contact.email; if(d.contact.pincode) L.pincode=d.contact.pincode; if(L.status==='NEW_SIGNUP') L.status='FORM_IN_PROGRESS'; L.draftStep=d.step; L.lastSeenAt=Date.now(); }
+
+/* ---------- router ---------- */
+const NAV=[['#/','Home'],['#/service-areas','Service areas'],['#/support','Support'],['#/requests','Track my request']];
+window.addEventListener('hashchange', render);
+function go(h){ location.hash=h; }
+function render(){
+  const hash=location.hash||'#/'; const parts=hash.replace(/^#\//,'').split('/').filter(Boolean); const [a,b]=parts;
+  document.getElementById('links').classList.remove('open');
+  document.getElementById('links').innerHTML = NAV.map(([h,l])=>`<a href="${h}" class="${hash===h?'active':''}">${l}</a>`).join('') +
+    (S.user?`<a href="#/login" title="${esc(S.user.phone)}">${esc(S.user.name||S.user.phone)} · Sign out</a>`:`<a href="#/login">Login</a>`) +
+    `<a href="#/start" class="btn btn-primary btn-sm" style="margin-left:6px">Start your request</a>`;
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  let html='';
+  if(!a) html=viewHome();
+  else if(a==='login') html=viewLogin();
+  else if(a==='start') html=S.user?viewWizard():viewLogin('#/start');
+  else if(a==='thank-you') html=viewThankYou(b);
+  else if(a==='requests'&&!b) html=S.user?viewRequests():viewLogin('#/requests');
+  else if(a==='requests'&&b) html=viewRequestDetail(b,false);
+  else if(a==='service-areas') html=viewServiceAreas();
+  else if(a==='support') html=viewSupport();
+  else if(a==='terms') html=viewDoc('terms');
+  else if(a==='privacy') html=viewDoc('privacy');
+  else if(a==='admin') html=viewAdmin(parts.slice(1));
+  else html=`<section class="section"><h2>Page not found</h2><a class="btn btn-ghost" href="#/">Go home</a></section>`;
+  document.getElementById('app').innerHTML=`<div class="fade">${html}</div>`;
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+/* ---------- public views ---------- */
+function viewHome(){ const p=S.pricing; const bhks=active(S.form.bhkOptions).filter(o=>p.flat[String(o.value)]!=null); const hrs=S.content.thankYou.responseTimeHours;
+  return `
+  <section class="hero">
+    <span class="eyebrow">HOUSE PLANNING · FREE CONSULTATION</span>
+    <h1>Tell us about your plot.<br/>We'll call you with a plan.</h1>
+    <p class="lead">Answer a few simple questions about your land and the home you want. An AESA TECH engineer calls you back within ${hrs} hours — no payment needed to get started.</p>
+    <div class="row" style="margin-top:22px"><a href="#/start" class="btn btn-primary">Start your request — 5 minutes</a><a href="#/service-areas" class="btn btn-ghost">Onsite visit in my area?</a></div>
+    <div class="steps-strip">
+      ${[['Sign in with your mobile','One-time password, no password to remember'],['Describe your plot','Dimensions, facing and 2–3 photos'],['Choose your home','BHK, floors, extras and priorities'],['We call you','Discuss, finalise and receive your plan']].map((s,i)=>`<div class="step-tile"><div class="n">${i+1}</div><strong>${s[0]}</strong><div class="small muted">${s[1]}</div></div>`).join('')}
+    </div>
+  </section>
+  ${p.showPrices&&bhks.length?`<section class="section" style="padding-top:20px"><div class="row between" style="margin-bottom:14px"><h2 style="margin:0">Simple, flat pricing</h2><span class="muted small">Editable from the admin dashboard</span></div>
+    <div class="grid grid-${Math.min(bhks.length+1,4)}">${bhks.map(o=>`<div class="card"><div class="muted small">${esc(o.label)} house plan</div><div style="font-size:1.7rem;font-weight:800;margin:6px 0">${inr(p.flat[String(o.value)])}</div><div class="small muted">Indicative · all floors discussed on call</div><a href="#/start" class="btn btn-ghost btn-sm" style="margin-top:12px">Choose ${esc(o.label)}</a></div>`).join('')}
+    <div class="card" style="background:var(--ink);color:#fff;border-color:var(--ink)"><div class="small" style="opacity:.75">Other sizes or special plots</div><div style="font-size:1.3rem;font-weight:800;margin:6px 0">Custom quote</div><div class="small" style="opacity:.75">Tell us what you need — we quote on the call.</div><a href="#/start" class="btn btn-sm" style="margin-top:12px;background:#fff;color:var(--ink)">Request a quote</a></div></div>
+    <p class="hint" style="margin-top:12px">${esc(p.disclaimer)}</p></section>`:''}
+  <section class="section" style="padding-top:0"><div class="grid grid-3">
+    <div class="card"><h3>Engineer-reviewed</h3><p class="muted small">Every plan is checked for structure, ventilation and circulation before it reaches you.</p></div>
+    <div class="card"><h3>Vastu-aware</h3><p class="muted small">Optional vastu review for orientation, entrances and room placement.</p></div>
+    <div class="card"><h3>Track your request</h3><p class="muted small">See exactly where your request is — from first call to delivered plan.</p></div></div></section>`; }
+
+function viewLogin(returnTo){
+  if(S.user&&!returnTo) return `<section class="section narrow"><div class="card"><h2>You are signed in</h2><p class="muted">${esc(S.user.name||'')} ${esc(S.user.phone)}</p><div class="row"><a class="btn btn-primary" href="#/requests">Track my request</a><button class="btn btn-ghost" onclick="signOut()">Sign out</button></div></div></section>`;
+  return `<section class="section narrow"><div class="card" style="max-width:440px;margin:0 auto">
+    <h2>Sign in to continue</h2><p class="muted small">We use your mobile number so we can call you back. A one-time password (OTP) is sent by SMS.</p>
+    <div id="otp-step1">
+      <div class="field"><label class="lbl">Mobile number</label><div class="row" style="gap:8px;flex-wrap:nowrap"><span class="input" style="width:70px;text-align:center;background:var(--bg)">+91</span><input class="input" id="login-phone" inputmode="numeric" maxlength="10" placeholder="98765 43210"/></div></div>
+      <button class="btn btn-primary btn-block" onclick="sendOtp()">Send OTP</button>
+      <div class="muted small" style="text-align:center;margin:14px 0">or</div>
+      <button class="btn btn-ghost btn-block" onclick="googleSignIn('${returnTo||'#/requests'}')">Continue with Google</button></div>
+    <div id="otp-step2" style="display:none"><div class="field"><label class="lbl">Enter OTP</label><input class="input" id="login-otp" inputmode="numeric" maxlength="6" placeholder="6-digit code"/><div class="hint">Demo OTP: <strong>123456</strong></div></div><button class="btn btn-primary btn-block" onclick="verifyOtp('${returnTo||'#/requests'}')">Verify &amp; continue</button></div>
+    <p class="hint" style="margin-top:14px">By continuing you agree to be contacted about your request and accept our <a href="#/terms" style="text-decoration:underline">Terms</a> and <a href="#/privacy" style="text-decoration:underline">Privacy policy</a>.</p>
+  </div></section>`; }
+let pendingPhone='';
+function sendOtp(){ const v=(document.getElementById('login-phone').value||'').replace(/\D/g,''); if(!/^[6-9]\d{9}$/.test(v)){ toast('Enter a valid 10-digit Indian mobile number'); return; } pendingPhone='+91 '+v.slice(0,5)+' '+v.slice(5); document.getElementById('otp-step1').style.display='none'; document.getElementById('otp-step2').style.display='block'; toast('OTP sent (demo)'); }
+function verifyOtp(ret){ if(document.getElementById('login-otp').value!=='123456'){ toast('Incorrect OTP. Demo OTP is 123456'); return; } const uid='u-'+pendingPhone.replace(/\D/g,''); S.user={ uid, phone:pendingPhone, name:(S.leads[uid]||{}).name||'' }; upsertLead(S.user); save(); go(ret); }
+function googleSignIn(ret){ S.user={ uid:'u-google-demo', phone:'', name:'Demo User', email:'demo@example.com' }; upsertLead(S.user); save(); go(ret); }
+function signOut(){ S.user=null; save(); toast('Signed out'); go('#/'); }
+
+/* ---------- wizard ---------- */
+const STEPS=['Contact','Location','Land','Requirements','Review & submit'];
+function newDraft(){ return { step:1, contact:{ name:S.user?.name||'', phone:S.user?.phone||'', email:S.user?.email||'', address:'', pincode:'' }, onsite:{ checked:false, serviceable:false, requested:false }, land:{ length:'', width:'', unit:'ft', facing:'', roadWidthFt:'', plotShape:'Rectangular', notes:'', photos:[] }, requirements:{ bhk:null, toilets:null, floors:null, style:null, addons:[], answers:{} }, agree:false }; }
+function D(){ const L=lead(); if(!L.draft){ L.draft=newDraft(); save(); } return L.draft; }
+function setD(path,val){ const d=D(); const ks=path.split('.'); let o=d; for(let i=0;i<ks.length-1;i++) o=o[ks[i]]; o[ks[ks.length-1]]=val; syncLeadFromDraft(); save(); }
+function setDR(path,val){ setD(path,val); render(); }
+function toggleIn(path,v){ const d=D(); const ks=path.split('.'); let o=d; for(let i=0;i<ks.length-1;i++){ o[ks[i]]=o[ks[i]]||{}; o=o[ks[i]]; } const arr=o[ks[ks.length-1]]=o[ks[ks.length-1]]||[]; const i=arr.indexOf(v); if(i>=0) arr.splice(i,1); else arr.push(v); syncLeadFromDraft(); save(); render(); }
+
+function viewWizard(){ const d=D(); const step=d.step; const pct=Math.round(((step-1)/STEPS.length)*100);
+  const body=[stepContact,stepLocation,stepLand,stepRequirements,stepReview][step-1](d);
+  return `<section class="section" style="padding-top:28px">
+    <div class="row between"><h2 style="margin:0">Tell us about your home</h2><span class="muted small">Step ${step} of ${STEPS.length} · saved automatically</span></div>
+    <div class="progress"><div style="width:${pct}%"></div></div>
+    <div class="stepper" style="margin-bottom:20px">${STEPS.map((s,i)=>`<span class="${i+1===step?'cur':i+1<step?'done':''}">${i+1<step?'✓ ':''}${s}</span>`).join('')}</div>
+    <div class="wizard"><div class="card">${body}
+      <div class="wiz-nav">${step>1?`<button class="btn btn-ghost" onclick="wizBack()">← Back</button>`:`<a class="btn btn-ghost" href="#/">Cancel</a>`}${step<STEPS.length?`<button class="btn btn-primary" onclick="wizNext()">Continue →</button>`:''}</div></div>
+      <aside class="side">${step>=4?priceCard(d):tipsCard(step)}</aside></div></section>`; }
+function tipsCard(step){ const t={1:['Use the number you can be reached on — our engineer will call it.','No payment is needed to submit a request.'],2:['Onsite visits are optional and available only in listed pincodes.','You can request a plan from anywhere in India.'],3:['Measure along the boundary wall or markers.','Take one photo from the road and one from each corner if possible.']}[step]||[];
+  return `<div class="card"><h3>Good to know</h3><ul class="small muted" style="padding-left:18px;margin:0">${t.map(x=>`<li style="margin-bottom:6px">${x}</li>`).join('')}</ul></div>`; }
+function priceCard(d){ const q=indicativeQuote(S.pricing,S.form,d.requirements,d.onsite); if(!q.shown) return `<div class="card"><h3>Next step</h3><p class="small muted" style="margin:0">Submit your request and our engineer will call you with a quote.</p></div>`;
+  if(q.isCustomQuote||d.requirements.bhk==null) return `<div class="card"><h3>Indicative price</h3><div style="font-size:1.3rem;font-weight:800;margin:4px 0">Custom quote</div><p class="small muted" style="margin:0">${d.requirements.bhk==null?'Choose a BHK size to see the indicative price.':'We quote this configuration on the call, based on your plot and requirements.'}</p></div>`;
+  return `<div class="card"><h3 style="margin-bottom:10px">Indicative price</h3><table class="line-items">${q.lineItems.map(li=>`<tr><td>${esc(li.label)}</td><td>${inr(li.amount)}</td></tr>`).join('')}<tr class="total"><td>Total</td><td>${inr(q.total)}</td></tr></table><div class="hint">${esc(S.pricing.disclaimer)}</div></div>`; }
+function field(id,label,inputHtml,hint){ return `<div class="field" id="f-${id}"><label class="lbl">${label}</label>${inputHtml}${hint?`<div class="hint">${hint}</div>`:''}<div class="err-msg" id="e-${id}"></div></div>`; }
+function markErr(id,msg){ const f=document.getElementById('f-'+id); if(!f) return; f.classList.add('has-err'); const e=document.getElementById('e-'+id); if(e) e.textContent=msg; const i=f.querySelector('.input'); if(i) i.classList.add('err'); }
+function chips(path,list,cur,isNum){ return `<div class="chips">${active(list).map(o=>`<button class="chip ${String(cur)===String(o.value)?'on':''}" onclick="setDR('${path}',${isNum?o.value:`'${esc(String(o.value))}'`})">${esc(o.label)}</button>`).join('')}</div>`; }
+
+function stepContact(d){ const c=d.contact; return `<h3>How can we reach you?</h3><p class="muted small">Our engineer will call this number to discuss your plan.</p>
+  ${field('name','Full name',`<input class="input" value="${esc(c.name)}" oninput="setD('contact.name',this.value)" placeholder="e.g. Ravi Kumar"/>`)}
+  <div class="grid grid-2">${field('phone','Mobile number',`<input class="input" value="${esc(c.phone)}" oninput="setD('contact.phone',this.value)" placeholder="+91 98765 43210"/>`)}${field('email','Email <span class="muted" style="font-weight:400">(optional)</span>',`<input class="input" type="email" value="${esc(c.email)}" oninput="setD('contact.email',this.value)" placeholder="you@example.com"/>`,'We email you a copy of your request')}</div>
+  ${field('address','Plot address',`<textarea class="input" rows="2" oninput="setD('contact.address',this.value)" placeholder="Plot / survey number, street, locality, city">${esc(c.address)}</textarea>`)}`; }
+
+function stepLocation(d){ const pin=d.contact.pincode; const f=S.pincodes.find(p=>p.pincode===pin&&p.active);
+  return `<h3>Where is the plot?</h3><p class="muted small">Enter the pincode to check whether an onsite visit is available in your area.</p>
+  ${field('pincode','Pincode',`<div class="row" style="flex-wrap:nowrap"><input class="input" inputmode="numeric" maxlength="6" value="${esc(pin)}" oninput="setD('contact.pincode',this.value);setD('onsite.checked',false)" placeholder="560001"/><button class="btn btn-dark" onclick="checkPin()">Check</button></div>`,'Try 560034, 500081 or 411001 in this demo')}
+  ${d.onsite.checked?(f?`<div class="notice green"><strong>Onsite visits are available in ${esc(f.city)} (${esc(f.pincode)}).</strong></div><div style="margin-top:14px"><label class="opt ${d.onsite.requested?'on':''}"><input type="checkbox" ${d.onsite.requested?'checked':''} onchange="setDR('onsite.requested',this.checked)"/><div><div class="t">I would like an onsite visit</div><div class="d">Our engineer visits the plot to verify measurements, levels and surroundings.${S.pricing.showPrices&&S.pricing.onsiteVisitFee!=null?` Fee ${inr(S.pricing.onsiteVisitFee)}.`:' Charges, if any, are discussed on the call.'}</div></div></label></div>`
+    :`<div class="notice"><strong>Onsite visits are not available at this pincode yet.</strong> You can still request a complete plan based on your measurements and photos. <a href="#/service-areas" style="text-decoration:underline">See service areas</a></div>`):''}`; }
+function checkPin(){ const d=D(); const pin=(d.contact.pincode||'').trim(); if(!/^[1-9]\d{5}$/.test(pin)){ markErr('pincode','Enter a valid 6-digit pincode'); return; } const f=S.pincodes.find(p=>p.pincode===pin&&p.active); d.onsite={ checked:true, serviceable:!!f, requested:!!f&&d.onsite.requested }; syncLeadFromDraft(); save(); render(); }
+
+function stepLand(d){ const l=d.land; const area=areaSqft(l); const fo=S.form;
+  return `<h3>About the land</h3><p class="muted small">Approximate measurements are fine — we confirm them on the call.</p>
+  <div class="row between" style="margin-bottom:10px"><span class="small muted">Measurement unit</span><div class="seg"><button class="${l.unit==='ft'?'on':''}" onclick="setDR('land.unit','ft')">feet</button><button class="${l.unit==='m'?'on':''}" onclick="setDR('land.unit','m')">metres</button></div></div>
+  <div class="grid grid-3">${field('length','Length',`<input class="input" type="number" min="1" value="${esc(l.length)}" oninput="setD('land.length',Number(this.value)||'')" onblur="render()" placeholder="40"/>`)}${field('width','Width',`<input class="input" type="number" min="1" value="${esc(l.width)}" oninput="setD('land.width',Number(this.value)||'')" onblur="render()" placeholder="30"/>`)}<div class="field"><label class="lbl">Plot area</label><div class="input" style="background:var(--bg)">${area?area.toLocaleString('en-IN')+' sq ft':'—'}</div></div></div>
+  ${field('facing','Plot facing (road side)',chips('land.facing',fo.facingOptions,l.facing,false))}
+  <div class="grid grid-2">${field('shape','Plot shape',`<div class="chips">${['Rectangular','Square','L-shaped','Irregular'].map(s=>`<button class="chip ${l.plotShape===s?'on':''}" onclick="setDR('land.plotShape','${s}')">${s}</button>`).join('')}</div>`)}${field('road','Road width in front (ft)',`<input class="input" type="number" value="${esc(l.roadWidthFt)}" oninput="setD('land.roadWidthFt',Number(this.value)||'')" placeholder="30"/>`,'Optional')}</div>
+  ${field('notes','Anything else about the land',`<textarea class="input" rows="2" oninput="setD('land.notes',this.value)" placeholder="Slope, trees, existing structures, neighbours' walls…">${esc(l.notes)}</textarea>`,'Optional')}
+  <div class="field" id="f-photos"><label class="lbl">Land photos <span class="muted" style="font-weight:400">(${fo.photoMin}–${fo.photoMax} required)</span></label>
+    <label class="dropzone"><input type="file" accept="image/*" multiple onchange="addPhotos(this.files)"/><strong>Tap to upload photos</strong><div class="small muted">From the road, and from the corners. JPG/PNG — we compress them automatically.</div></label>
+    <div class="photos">${l.photos.map((p,i)=>`<div class="photo"><img src="${p.dataUrl}" alt="${esc(p.name)}"/><button onclick="removePhoto(${i})" title="Remove">×</button></div>`).join('')}</div><div class="err-msg" id="e-photos"></div></div>
+  ${renderQuestions(d,'land')}`; }
+function addPhotos(files){ const d=D(); const room=S.form.photoMax-d.land.photos.length; if(room<=0){ toast(`Maximum ${S.form.photoMax} photos`); return; } const list=[...files].slice(0,room); let pending=list.length; if(!pending) return;
+  list.forEach(f=>{ const r=new FileReader(); r.onload=e=>{ const img=new Image(); img.onload=()=>{ const c=document.createElement('canvas'); const sc=Math.min(1,480/Math.max(img.width,img.height)); c.width=img.width*sc; c.height=img.height*sc; c.getContext('2d').drawImage(img,0,0,c.width,c.height); d.land.photos.push({ name:f.name, sizeBytes:f.size, contentType:f.type, dataUrl:c.toDataURL('image/jpeg',.7), uploadedAt:Date.now() }); save(); if(--pending===0) render(); }; img.src=e.target.result; }; r.readAsDataURL(f); }); }
+function removePhoto(i){ D().land.photos.splice(i,1); save(); render(); }
+
+/* dynamic questions from config/formOptions (D2) */
+function renderQuestions(d,step){ const qs=active(S.form.extraQuestions).filter(q=>(q.step||'requirements')===step); if(!qs.length) return ''; const ans=d.requirements.answers||{};
+  return qs.map(q=>{ const v=ans[q.id]; let inp='';
+    if(q.type==='single') inp=`<div class="chips">${(q.options||[]).map(o=>`<button class="chip ${v===o.value?'on':''}" onclick="setDR('requirements.answers.${q.id}','${esc(o.value)}')">${esc(o.label)}</button>`).join('')}</div>`;
+    else if(q.type==='multi') inp=`<div class="grid grid-2" style="gap:8px">${(q.options||[]).map(o=>`<label class="opt ${(v||[]).includes(o.value)?'on':''}" style="padding:9px 12px"><input type="checkbox" ${(v||[]).includes(o.value)?'checked':''} onchange="toggleIn('requirements.answers.${q.id}','${esc(o.value)}')"/><div class="t">${esc(o.label)}</div></label>`).join('')}</div>`;
+    else if(q.type==='yesno') inp=`<div class="seg"><button class="${v===true?'on':''}" onclick="setDR('requirements.answers.${q.id}',true)">Yes</button><button class="${v===false?'on':''}" onclick="setDR('requirements.answers.${q.id}',false)">No</button></div>`;
+    else if(q.type==='number') inp=`<input class="input" type="number" value="${esc(v??'')}" oninput="setD('requirements.answers.${q.id}',this.value===''?null:Number(this.value))" style="max-width:200px"/>`;
+    else inp=`<input class="input" value="${esc(v??'')}" oninput="setD('requirements.answers.${q.id}',this.value)"/>`;
+    return field('q-'+q.id, esc(q.label)+(q.required?'':' <span class="muted" style="font-weight:400">(optional)</span>'), inp, q.helpText?esc(q.helpText):''); }).join(''); }
+function answerDisplay(q,v){ if(v==null||v==='') return '—'; if(q.type==='yesno') return v?'Yes':'No'; if(q.type==='multi') return (v||[]).map(x=>(q.options||[]).find(o=>o.value===x)?.label||x).join(', ')||'—'; if(q.type==='single') return (q.options||[]).find(o=>o.value===v)?.label||v; return esc(v); }
+
+function stepRequirements(d){ const r=d.requirements; const fo=S.form; const addons=active(fo.addons);
+  return `<h3>What kind of home do you want?</h3><p class="muted small">Pick what applies. Everything can be refined on the call with our engineer.</p>
+  ${field('bhk','Bedrooms (BHK)',chips('requirements.bhk',fo.bhkOptions,r.bhk,true))}
+  ${field('toilets','Toilets / bathrooms',chips('requirements.toilets',fo.toiletOptions,r.toilets,true))}
+  ${field('floors','Number of floors',chips('requirements.floors',fo.floorOptions,r.floors,true))}
+  ${active(fo.styleOptions).length?field('style','Preferred style',chips('requirements.style',fo.styleOptions,r.style,false)):''}
+  ${addons.length?`<div class="field"><label class="lbl">Would you like any of these? <span class="muted" style="font-weight:400">(optional)</span></label><div class="grid grid-2" style="gap:10px">${addons.map(a=>`<label class="opt ${r.addons.includes(a.code)?'on':''}"><input type="checkbox" ${r.addons.includes(a.code)?'checked':''} onchange="toggleIn('requirements.addons','${a.code}')"/><div><div class="t">${esc(a.label)}</div><div class="d">${esc(a.description||'')}</div></div>${S.pricing.showPrices&&S.pricing.addons[a.code]!=null?`<div class="pr">+${inr(S.pricing.addons[a.code])}</div>`:''}</label>`).join('')}</div></div>`:''}
+  ${renderQuestions(d,'requirements')}`; }
+
+function stepReview(d){ const c=d.contact,l=d.land,r=d.requirements,fo=S.form; const q=indicativeQuote(S.pricing,fo,r,d.onsite); const qs=active(fo.extraQuestions);
+  return `<h3>Review and submit</h3><p class="muted small">Check the details. You can go back to change anything. No payment is needed.</p>
+  <div class="grid grid-2">
+    <div><strong class="small">Contact</strong><div class="small muted">${esc(c.name)}<br/>${esc(c.phone)}${c.email?` · ${esc(c.email)}`:''}<br/>${esc(c.address)} — ${esc(c.pincode)}</div></div>
+    <div><strong class="small">Land</strong><div class="small muted">${l.length} × ${l.width} ${l.unit} (${areaSqft(l).toLocaleString('en-IN')} sq ft)<br/>${esc(l.facing)} facing · ${esc(l.plotShape)}${l.roadWidthFt?` · ${l.roadWidthFt} ft road`:''}<br/>${l.photos.length} photo${l.photos.length!==1?'s':''}</div></div>
+    <div><strong class="small">Home</strong><div class="small muted">${lbl(fo.bhkOptions,r.bhk)} · ${lbl(fo.toiletOptions,r.toilets)} toilets · ${lbl(fo.floorOptions,r.floors)}${r.style?` · ${esc(r.style)}`:''}<br/>${r.addons.length?r.addons.map(a=>fo.addons.find(x=>x.code===a)?.label||a).join(', '):'No add-ons'}</div></div>
+    <div><strong class="small">Onsite visit</strong><div class="small muted">${d.onsite.requested?'Requested':d.onsite.serviceable?'Not requested':'Not available at this pincode'}</div></div>
+  </div>
+  ${qs.length?`<div style="margin-top:14px"><strong class="small">Your answers</strong>${qs.map(x=>`<div class="small" style="padding:5px 0;border-bottom:1px dashed var(--line)"><span class="muted">${esc(x.label)}</span><br/>${answerDisplay(x,(r.answers||{})[x.id])}</div>`).join('')}</div>`:''}
+  <div class="photos" style="margin:14px 0 16px">${l.photos.map(p=>`<div class="photo"><img src="${p.dataUrl}" alt=""/></div>`).join('')}</div>
+  <div class="field" id="f-agree"><label class="check"><input type="checkbox" ${d.agree?'checked':''} onchange="setD('agree',this.checked)"/><span>I agree to be contacted by AESA TECH by phone, WhatsApp or email about this request, and accept the <a href="#/terms" style="text-decoration:underline">Terms</a> and <a href="#/privacy" style="text-decoration:underline">Privacy Policy</a>.</span></label><div class="err-msg" id="e-agree"></div></div>
+  <button class="btn btn-primary btn-block" style="padding:14px" onclick="submitRequest()">Submit my request${q.shown&&!q.isCustomQuote?` · indicative ${inr(q.total)}`:''}</button>
+  <div class="hint" style="text-align:center">We call you within ${S.content.thankYou.responseTimeHours} hours. ${q.shown?esc(S.pricing.disclaimer):''}</div>`; }
+
+function wizBack(){ const d=D(); d.step=Math.max(1,d.step-1); syncLeadFromDraft(); save(); render(); }
+function wizNext(){ const d=D(); let ok=true;
+  if(d.step===1){ const c=d.contact; if(!c.name.trim()){markErr('name','Please enter your name');ok=false} if(!/^(\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}$/.test(c.phone.trim())){markErr('phone','Enter a valid Indian mobile number');ok=false} if(c.email.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email.trim())){markErr('email','Enter a valid email or leave blank');ok=false} if(c.address.trim().length<8){markErr('address','Please enter the plot address');ok=false} }
+  if(d.step===2){ if(!/^[1-9]\d{5}$/.test((d.contact.pincode||'').trim())){markErr('pincode','Enter a valid 6-digit pincode');ok=false} else if(!d.onsite.checked){ checkPin(); return; } }
+  if(d.step===3){ const l=d.land; if(!(l.length>0&&l.length<2000)){markErr('length','Enter a valid length');ok=false} if(!(l.width>0&&l.width<2000)){markErr('width','Enter a valid width');ok=false} if(!l.facing){markErr('facing','Select the plot facing');ok=false} if(l.photos.length<S.form.photoMin){markErr('photos',`Please upload at least ${S.form.photoMin} photos of the land`);ok=false} if(!validateQuestions(d,'land')) ok=false; }
+  if(d.step===4){ const r=d.requirements; if(r.bhk==null){markErr('bhk','Choose a BHK size');ok=false} if(r.toilets==null){markErr('toilets','Choose the number of toilets');ok=false} if(r.floors==null){markErr('floors','Choose the number of floors');ok=false} if(!validateQuestions(d,'requirements')) ok=false; }
+  if(!ok){ toast('Please fix the highlighted fields'); return; }
+  d.step=Math.min(STEPS.length,d.step+1); syncLeadFromDraft(); save(); render(); }
+function validateQuestions(d,step){ let ok=true; active(S.form.extraQuestions).filter(q=>(q.step||'requirements')===step&&q.required).forEach(q=>{ const v=(d.requirements.answers||{})[q.id]; const empty=v==null||v===''||(Array.isArray(v)&&!v.length); if(empty){ markErr('q-'+q.id,'This question is required'); ok=false; } }); return ok; }
+
+function submitRequest(){ const L=lead(); const d=D(); if(!d.agree){ markErr('agree','Please tick the box to continue'); return; }
+  const now=new Date(); const requestId=`AESA-${now.toISOString().slice(0,7).replace('-','')}-${String(++S.counter).padStart(4,'0')}`;
+  const req={ requestId, uid:L.uid, status:'SUBMITTED', contact:{...d.contact}, land:{...d.land, areaSqft:areaSqft(d.land)}, requirements:{...d.requirements, addons:[...d.requirements.addons], answers:{...(d.requirements.answers||{})}}, onsite:{ serviceable:d.onsite.serviceable, requested:d.onsite.requested }, indicativeQuote:indicativeQuote(S.pricing,S.form,d.requirements,d.onsite), deliveryLog:[], notes:[], timeline:[{status:'SUBMITTED',at:Date.now()}], formVersion:S.form.version, submittedAt:Date.now(), createdAt:Date.now(), payment:null };
+  S.requests.unshift(req); L.requestIds.push(requestId); L.status='SUBMITTED'; L.name=d.contact.name; L.email=d.contact.email; L.pincode=d.contact.pincode; L.draft=null; L.draftStep=null; L.lastSeenAt=Date.now(); if(S.user) S.user.name=d.contact.name; save();
+  go('#/thank-you/'+requestId); toast('Request submitted — owner notified by email + WhatsApp (demo)'); }
+
+function viewThankYou(id){ const r=S.requests.find(x=>x.requestId===id); const t=S.content.thankYou, s=S.content.support; if(!r) return `<section class="section"><h2>Request not found</h2></section>`;
+  return `<section class="section narrow" style="padding-top:40px"><div class="card" style="text-align:center;padding:36px 26px"><div class="big-check">✓</div><h2>${esc(t.title)}</h2><p class="muted">${esc(t.message)}</p>
+    <div class="pill info" style="font-size:.95rem;padding:8px 14px">Request ID &nbsp;<strong>${r.requestId}</strong></div>
+    <div class="grid grid-3" style="margin:26px 0;text-align:left">${[['1','We call you',`Within ${t.responseTimeHours} hours on ${esc(r.contact.phone)}`],['2','We discuss & finalise','Requirements, floors, add-ons and the final quote'],['3','You receive your plan','By email or WhatsApp — track it here any time']].map(x=>`<div class="step-tile"><div class="n">${x[0]}</div><strong>${x[1]}</strong><div class="small muted">${x[2]}</div></div>`).join('')}</div>
+    <div class="row" style="justify-content:center"><a class="btn btn-primary" href="#/requests/${r.requestId}">Track my request</a><a class="btn btn-ghost" href="https://wa.me/${s.whatsapp}?text=${encodeURIComponent('Hi AESA TECH, I just submitted request '+r.requestId)}" target="_blank" rel="noopener">WhatsApp us</a></div>
+    <p class="hint" style="margin-top:18px">Can't wait? Call ${esc(s.contactName)} on <a href="tel:${s.phone.replace(/\s/g,'')}" style="text-decoration:underline">${esc(s.phone)}</a> (${esc(s.hours)}).</p></div>
+    <div class="notice blue small" style="margin-top:16px"><strong>Demo tip:</strong> open <a href="#/admin/requests/${r.requestId}" style="text-decoration:underline">Admin → this request</a>, move it through the statuses and log a delivery, then come back to <a href="#/requests/${r.requestId}" style="text-decoration:underline">the tracker</a>.</div></section>`; }
+
+/* ---------- user: requests & tracker ---------- */
+function viewRequests(){ const L=lead(); const mine=S.requests.filter(r=>r.uid===L.uid);
+  return `<section class="section" style="padding-top:28px"><div class="row between"><h2 style="margin:0">My requests</h2><a href="#/start" class="btn btn-primary btn-sm">New request</a></div>
+  ${L.draft?`<div class="notice blue" style="margin:16px 0">You have an unfinished request (step ${L.draft.step} of ${STEPS.length}). <a href="#/start" style="text-decoration:underline;font-weight:600">Continue</a> · <a href="javascript:discardDraft()" style="text-decoration:underline">Discard</a></div>`:''}
+  ${mine.length?`<div class="grid" style="margin-top:18px">${mine.map(r=>`<a class="card" href="#/requests/${r.requestId}" style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><div class="muted small">${r.requestId} · ${fmtDate(r.submittedAt)}</div><strong>${lbl(S.form.bhkOptions,r.requirements.bhk)} · ${lbl(S.form.toiletOptions,r.requirements.toilets)} toilets · ${lbl(S.form.floorOptions,r.requirements.floors)}</strong><div class="small muted">${esc(r.contact.address)} — ${esc(r.contact.pincode)}</div></div><div style="text-align:right">${pill(r.status)}${r.deliveryLog.length?`<div class="small muted" style="margin-top:6px">Plan shared via ${CHANNEL[r.deliveryLog[r.deliveryLog.length-1].channel]}</div>`:''}</div></a>`).join('')}</div>`
+  :`<div class="card" style="text-align:center;margin-top:18px;padding:40px"><h3>No requests yet</h3><p class="muted">Tell us about your plot — it takes about five minutes and no payment.</p><a href="#/start" class="btn btn-primary">Start your request</a></div>`}</section>`; }
+function discardDraft(){ if(confirm('Discard the unfinished request?')){ const L=lead(); L.draft=null; L.draftStep=null; if(L.status==='FORM_IN_PROGRESS') L.status='NEW_SIGNUP'; save(); render(); } }
+
+function tracker(r){ const reached=new Set(r.timeline.map(t=>t.status)); const curIdx=TRACK.indexOf(r.status); const ni=r.status==='NOT_INTERESTED';
+  return `<div class="tracker">${TRACK.map((s,i)=>{ const done=reached.has(s)&&i<curIdx; const cur=i===curIdx; return `<div class="st ${done?'done':''} ${cur?'cur':''}"><div class="dot">${done?'✓':i+1}</div>${STATUS[s].l}</div>`; }).join('')}</div>${ni?`<div class="notice" style="margin-top:10px">This request was closed. Contact us if you would like to reopen it.</div>`:''}`; }
+function viewRequestDetail(idq,isAdmin){ const id=idq.split('?')[0]; const r=S.requests.find(x=>x.requestId===id); if(!r) return `<section class="section"><h2>Request not found</h2></section>`;
+  if(!isAdmin&&(!S.user||r.uid!==S.user.uid)) return viewLogin('#/requests/'+id);
+  const fo=S.form, s=S.content.support, L=S.leads[r.uid]; const qs=active(fo.extraQuestions).concat(fo.extraQuestions.filter(q=>!q.active&&(r.requirements.answers||{})[q.id]!=null));
+  const nextMsg={ SUBMITTED:`We will call you within ${S.content.thankYou.responseTimeHours} hours.`, CONTACTED:'We have spoken to you. Next: finalising requirements and quote.', IN_DISCUSSION:'Requirements under discussion. Design starts once finalised.', DESIGN_IN_PROGRESS:'Our engineers are working on your plan.', DELIVERED:'Your plan has been shared with you. Tell us if you need changes.', CLOSED:'This request is complete. Thank you!', NOT_INTERESTED:'' }[r.status]||'';
+  return `<section class="section" style="padding-top:28px"><a href="${isAdmin?'#/admin/requests':'#/requests'}" class="small muted">← ${isAdmin?'All requests':'My requests'}</a>
+    <div class="row between" style="margin:10px 0 18px"><div><h2 style="margin:0">${r.requestId}</h2><div class="muted small">Submitted ${fmtDate(r.submittedAt)} · ${pill(r.status)}</div></div>
+      ${isAdmin?`<div class="row">${callBtns(r.contact.phone,`Hi ${r.contact.name}, this is AESA TECH about your house plan request ${r.requestId}.`)}${adminStatusControl(r)}</div>`:`<div class="row"><a class="act call" href="tel:${s.phone.replace(/\s/g,'')}">📞 ${esc(s.phone)}</a><a class="act wa" href="https://wa.me/${s.whatsapp}?text=${encodeURIComponent('Hi, about my request '+r.requestId)}" target="_blank" rel="noopener">WhatsApp</a></div>`}</div>
+    <div class="card" style="margin-bottom:18px"><h3>Status</h3>${tracker(r)}${nextMsg?`<p class="small muted" style="margin:14px 0 0">${nextMsg}</p>`:''}</div>
+    <div class="wizard"><div class="stack">
+      <div class="card"><h3>Your plan delivery</h3>
+        ${r.deliveryLog.length?r.deliveryLog.map(e=>`<div class="small" style="padding:8px 0;border-bottom:1px dashed var(--line)"><strong>Shared via ${CHANNEL[e.channel]||e.channel}</strong> · <span class="muted">${fmtDT(e.at)}</span>${e.note?`<br/>${esc(e.note)}`:''}${e.link?`<br/><a href="${esc(e.link)}" target="_blank" rel="noopener" style="text-decoration:underline">Open link</a>`:''}</div>`).join(''):`<p class="muted small" style="margin:0">${isAdmin?'No delivery logged yet.':'Your plan will be shared by email or WhatsApp. Each delivery is recorded here.'}</p>`}
+        ${isAdmin?`<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><strong class="small">Log a delivery</strong><div class="row" style="margin-top:8px"><select class="input" id="dl-ch" style="width:auto">${Object.keys(CHANNEL).map(k=>`<option value="${k}">${CHANNEL[k]}</option>`).join('')}</select><input class="input" id="dl-note" placeholder="What was sent (e.g. GF plan + elevation PDF)" style="flex:1;min-width:180px"/><input class="input" id="dl-link" placeholder="Link (optional)" style="flex:1;min-width:140px"/><button class="btn btn-dark btn-sm" onclick="adminLogDelivery('${r.requestId}')">Log</button></div><div class="hint">Logging a delivery moves the request to Delivered and notifies the user.</div></div>`:''}</div>
+      <div class="card"><h3>Request details</h3><div class="grid grid-2">
+        <div><strong class="small">Contact</strong><div class="small muted">${esc(r.contact.name)}<br/>${esc(r.contact.phone)}${r.contact.email?`<br/>${esc(r.contact.email)}`:''}<br/>${esc(r.contact.address)} — ${esc(r.contact.pincode)}</div></div>
+        <div><strong class="small">Land</strong><div class="small muted">${r.land.length} × ${r.land.width} ${r.land.unit} · ${(r.land.areaSqft||0).toLocaleString('en-IN')} sq ft<br/>${esc(r.land.facing)} facing · ${esc(r.land.plotShape)}${r.land.roadWidthFt?` · ${r.land.roadWidthFt} ft road`:''}${r.land.notes?`<br/>${esc(r.land.notes)}`:''}</div></div>
+        <div><strong class="small">Home</strong><div class="small muted">${lbl(fo.bhkOptions,r.requirements.bhk)} · ${lbl(fo.toiletOptions,r.requirements.toilets)} toilets · ${lbl(fo.floorOptions,r.requirements.floors)}${r.requirements.style?` · ${esc(r.requirements.style)}`:''}<br/>${r.requirements.addons.map(a=>fo.addons.find(x=>x.code===a)?.label||a).join(', ')||'No add-ons'}</div></div>
+        <div><strong class="small">Onsite visit</strong><div class="small muted">${r.onsite.requested?'Requested':r.onsite.serviceable?'Not requested':'Not available'}</div>${r.indicativeQuote&&r.indicativeQuote.shown?`<strong class="small" style="display:block;margin-top:8px">Indicative price shown</strong><div class="small muted">${r.indicativeQuote.isCustomQuote?'Custom quote':inr(r.indicativeQuote.total)}</div>`:''}</div></div>
+        ${qs.length?`<div style="margin-top:12px">${qs.map(x=>`<div class="small" style="padding:5px 0;border-bottom:1px dashed var(--line)"><span class="muted">${esc(x.label)}</span><br/>${answerDisplay(x,(r.requirements.answers||{})[x.id])}</div>`).join('')}</div>`:''}
+        ${r.land.photos.length?`<div class="photos">${r.land.photos.map(p=>`<div class="photo"><img src="${p.dataUrl}" alt=""/></div>`).join('')}</div>`:`<p class="hint">${isAdmin?'No photos stored in this seeded request.':''}</p>`}</div>
+      <div class="card"><h3>Notes from AESA TECH</h3>${r.notes.filter(n=>isAdmin||n.visibleToUser).map(n=>`<div class="small" style="padding:8px 0;border-bottom:1px dashed var(--line)"><span class="muted">${fmtDT(n.at)}${isAdmin&&!n.visibleToUser?' · internal':''}</span><br/>${esc(n.text)}</div>`).join('')||'<p class="muted small" style="margin:0">No notes yet.</p>'}
+        ${isAdmin?`<div class="row" style="margin-top:12px"><input class="input" id="note-text" placeholder="Add a note…" style="flex:1"/><label class="check small"><input type="checkbox" id="note-vis"/> Visible to user</label><button class="btn btn-dark btn-sm" onclick="adminAddNote('${r.requestId}')">Add</button></div>`:''}</div>
+    </div>
+    <aside class="side stack">
+      <div class="card"><h3>Timeline</h3><ul class="timeline">${r.timeline.map((t,i)=>`<li class="${i===r.timeline.length-1?'on':''}"><strong class="small">${STATUS[t.status]?.l||t.status}</strong><div class="small muted">${fmtDT(t.at)}</div></li>`).join('')}</ul></div>
+      ${isAdmin&&L?`<div class="card"><h3>Lead</h3><div class="small">${esc(L.name||'—')}<br/><span class="muted">Signed up ${fmtDate(L.signedUpAt)} · ${L.requestIds.length} request(s)</span></div><a class="btn btn-ghost btn-sm" style="margin-top:10px" href="#/admin/leads/${L.uid}">Open lead</a></div>`:''}
+      ${!isAdmin?`<div class="card"><h3>Need help?</h3><p class="small muted" style="margin:0">${esc(s.contactName)} · ${esc(s.hours)}</p></div>`:''}
+    </aside></div></section>`; }
+
+/* ---------- public pages ---------- */
+function viewServiceAreas(){ const act=S.pincodes.filter(p=>p.active); const byCity={}; act.forEach(p=>{(byCity[p.city]=byCity[p.city]||[]).push(p);});
+  return `<section class="section narrow" style="padding-top:28px"><h2>Onsite service areas</h2><p class="muted">House plans are prepared online for plots anywhere in India. Onsite visits by our engineers are currently available in the pincodes below.</p>
+    <div class="card" style="margin-bottom:20px"><label class="lbl">Check your pincode</label><div class="row" style="flex-wrap:nowrap"><input class="input" id="sa-pin" inputmode="numeric" maxlength="6" placeholder="e.g. 560034"/><button class="btn btn-dark" onclick="saCheck()">Check</button></div><div id="sa-result" style="margin-top:12px"></div></div>
+    ${Object.keys(byCity).sort().map(c=>`<div class="card" style="margin-bottom:12px"><div class="row between"><h3 style="margin:0">${esc(c)}</h3><span class="muted small">${byCity[c][0].state}</span></div><div class="chips" style="margin-top:10px">${byCity[c].map(p=>`<span class="chip" style="cursor:default">${p.pincode}</span>`).join('')}</div></div>`).join('')}
+    <p class="hint">Your area not listed? <a href="#/support" style="text-decoration:underline">Contact us</a> — we add new areas regularly.</p></section>`; }
+function saCheck(){ const v=document.getElementById('sa-pin').value.trim(); const r=document.getElementById('sa-result'); if(!/^[1-9]\d{5}$/.test(v)){ r.innerHTML='<div class="notice">Enter a valid 6-digit pincode.</div>'; return; } const p=S.pincodes.find(x=>x.pincode===v&&x.active); r.innerHTML=p?`<div class="notice green"><strong>Yes — onsite visits are available in ${esc(p.city)} (${v}).</strong> <a href="#/start" style="text-decoration:underline;font-weight:600">Start your request</a></div>`:`<div class="notice"><strong>Not yet available for ${v}.</strong> You can still request a complete plan online.</div>`; }
+function viewSupport(){ const s=S.content.support;
+  return `<section class="section" style="padding-top:28px"><h2>Help &amp; support</h2><p class="muted">Questions about measurements, your request or your plan — we are happy to help.</p>
+  <div class="wizard"><div class="stack">
+    <div class="card"><h3>Frequently asked questions</h3>${S.content.faqs.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>
+    <div class="card"><h3>Send us a message</h3><div class="grid grid-2">${field('sp-name','Your name',`<input class="input" value="${esc(S.user?.name||'')}"/>`)}${field('sp-phone','Mobile number',`<input class="input" value="${esc(S.user?.phone||'')}"/>`)}</div>${field('sp-msg','Message',`<textarea class="input" rows="4"></textarea>`)}<button class="btn btn-primary" onclick="toast('Message sent — we will call you back (demo)')">Send message</button></div></div>
+  <aside class="side stack"><div class="card"><h3>Contact</h3><div class="small"><div class="muted">Contact person</div><strong>${esc(s.contactName)}</strong><div class="muted" style="margin-top:8px">Phone</div><a href="tel:${s.phone.replace(/\s/g,'')}" style="font-weight:600">${esc(s.phone)}</a><div class="muted" style="margin-top:8px">Email</div><a href="mailto:${s.email}" style="font-weight:600">${esc(s.email)}</a><div class="muted" style="margin-top:8px">Hours</div><strong>${esc(s.hours)}</strong></div>
+    <a class="btn btn-block" style="background:#25D366;color:#fff;margin-top:16px" href="https://wa.me/${s.whatsapp}" target="_blank" rel="noopener">Chat on WhatsApp</a></div></aside></div></section>`; }
+function viewDoc(key){ return `<section class="section narrow prose" style="padding-top:28px">${md(S.content[key])}<p class="hint">Editable from the admin dashboard → Content.</p></section>`; }
+
+/* ---------- admin ---------- */
+const ADMIN_NAV=[['#/admin','Overview'],['#/admin/leads','Leads'],['#/admin/requests','Requests'],['#/admin/pricing','Pricing'],['#/admin/form','Form builder'],['#/admin/pincodes','Service pincodes'],['#/admin/content','Content & support']];
+function viewAdmin(parts){ const [sub,id]=parts; const cur='#/admin'+(sub?'/'+sub:''); let body='';
+  if(!sub) body=adminOverview(); else if(sub==='leads'&&!id) body=adminLeads(); else if(sub==='leads'&&id) body=adminLeadDetail(id); else if(sub==='requests'&&!id) body=adminRequests(); else if(sub==='requests'&&id) body=viewRequestDetail(id,true); else if(sub==='pricing') body=adminPricing(); else if(sub==='form') body=adminForm(); else if(sub==='pincodes') body=adminPincodes(); else if(sub==='content') body=adminContent(); else body='<h2>Not found</h2>';
+  return `<section class="section" style="padding-top:22px"><div class="notice blue small" style="margin-bottom:18px"><strong>Admin dashboard (demo).</strong> In production this area is visible only to the owner (role <code>admin</code>) and every change is audit-logged. New leads and submissions also arrive by email.</div>
+    <div class="admin"><nav class="side-nav card" style="padding:10px">${ADMIN_NAV.map(([h,l])=>`<a href="${h}" class="${cur===h||(h!=='#/admin'&&cur.startsWith(h))?'active':''}">${l}</a>`).join('')}</nav><div>${body}</div></div></section>`; }
+const leadsArr=()=>Object.values(S.leads).sort((a,b)=>b.lastSeenAt-a.lastSeenAt);
+function adminOverview(){ const L=leadsArr(); const today=Date.now()-864e5; const k={ today:L.filter(l=>l.signedUpAt>today).length, notSub:L.filter(l=>['NEW_SIGNUP','FORM_IN_PROGRESS'].includes(l.status)).length, await:L.filter(l=>l.status==='SUBMITTED').length, prog:L.filter(l=>['CONTACTED','IN_DISCUSSION','DESIGN_IN_PROGRESS'].includes(l.status)).length, deliv:L.filter(l=>['DELIVERED','CLOSED'].includes(l.status)).length };
+  const due=L.filter(l=>l.nextFollowUpAt&&l.nextFollowUpAt<=Date.now()+864e5&&!['CLOSED','NOT_INTERESTED'].includes(l.status));
+  return `<h2>Overview</h2><div class="grid grid-4" style="margin-bottom:18px">
+    <div class="card kpi"><div class="v">${k.today}</div><div class="l">New leads (24 h)</div></div><div class="card kpi"><div class="v" style="color:var(--red)">${k.notSub}</div><div class="l">Signed up, not submitted</div></div><div class="card kpi"><div class="v" style="color:var(--blue)">${k.await}</div><div class="l">Awaiting first call</div></div><div class="card kpi"><div class="v">${k.prog}</div><div class="l">In progress</div></div></div>
+    <div class="grid grid-2"><div class="card"><h3>Needs action</h3>${L.filter(l=>['NEW_SIGNUP','FORM_IN_PROGRESS','SUBMITTED'].includes(l.status)).slice(0,6).map(l=>leadRow(l)).join('')||'<p class="muted small">All caught up.</p>'}</div>
+    <div class="card"><h3>Follow-ups due</h3>${due.map(l=>leadRow(l)).join('')||'<p class="muted small" style="margin:0">No follow-ups due.</p>'}<h3 style="margin-top:18px">Delivered / closed</h3><div class="small muted">${k.deliv} lead(s)</div></div></div>`; }
+function leadRow(l){ return `<a href="#/admin/leads/${l.uid}" class="row between small" style="padding:8px 0;border-bottom:1px dashed var(--line)"><span><strong>${esc(l.name||l.phone||l.email)}</strong>${l.signedUpAt>Date.now()-864e5?'<span class="tag-new">NEW</span>':''}<br/><span class="muted">${l.name?esc(l.phone||l.email):''} · ${ago(l.lastSeenAt)}</span></span>${pill(l.status)}</a>`; }
+let leadFilter={q:'',status:''};
+function adminLeads(){ const q=leadFilter.q.toLowerCase(); const rows=leadsArr().filter(l=>(!leadFilter.status||l.status===leadFilter.status)&&(!q||(l.name||'').toLowerCase().includes(q)||(l.phone||'').replace(/\s/g,'').includes(q.replace(/\s/g,''))||(l.email||'').toLowerCase().includes(q)));
+  return `<div class="row between"><h2 style="margin:0">Leads <span class="muted small">(${leadsArr().length})</span></h2><button class="btn btn-ghost btn-sm" onclick="exportCsv()">Export CSV</button></div>
+  <p class="muted small">Every person who signs in appears here immediately — even if they never finish the form.</p>
+  <div class="row" style="margin:10px 0 14px"><input class="input" style="max-width:280px" placeholder="Search name, phone, email" value="${esc(leadFilter.q)}" oninput="leadFilter.q=this.value;render();const i=document.querySelector('input[placeholder^=Search]');i.focus();i.setSelectionRange(i.value.length,i.value.length)"/><select class="input" style="max-width:220px" onchange="leadFilter.status=this.value;render()"><option value="">All statuses</option>${Object.keys(STATUS).map(s=>`<option value="${s}" ${leadFilter.status===s?'selected':''}>${STATUS[s].l}</option>`).join('')}</select></div>
+  <div class="card tbl-wrap" style="padding:0"><table class="tbl"><thead><tr><th>Lead</th><th>Signed up</th><th>Last seen</th><th>Progress</th><th>Status</th><th>Follow-up</th><th>Actions</th></tr></thead><tbody>
+  ${rows.map(l=>{ const prog=l.requestIds.length?`${l.requestIds.length} request(s)`:l.draft?`<span class="draft-bar"><div style="width:${Math.round((l.draft.step-1)/STEPS.length*100)}%"></div></span> <span class="muted small">step ${l.draft.step}/${STEPS.length}</span>`:'<span class="muted small">No form yet</span>';
+    return `<tr><td><a href="#/admin/leads/${l.uid}"><strong>${esc(l.name||'(no name yet)')}</strong></a>${l.signedUpAt>Date.now()-864e5?'<span class="tag-new">NEW</span>':''}<br/><span class="muted small">${esc(l.phone||'')}${l.email?` · ${esc(l.email)}`:''}</span></td><td class="small">${fmtDT(l.signedUpAt)}</td><td class="small">${ago(l.lastSeenAt)}</td><td>${prog}</td><td>${pill(l.status)}</td><td class="small">${l.nextFollowUpAt?fmtDate(l.nextFollowUpAt):'—'}</td><td style="white-space:nowrap">${l.phone?callBtns(l.phone,`Hi${l.name?' '+l.name:''}, this is AESA TECH. Thanks for signing up — can we help with your house plan?`):`<a class="act" href="mailto:${esc(l.email)}">Email</a>`}</td></tr>`; }).join('')||'<tr><td colspan="7" class="muted" style="text-align:center;padding:30px">No leads match.</td></tr>'}</tbody></table></div>`; }
+function adminLeadDetail(uid){ const l=S.leads[uid]; if(!l) return '<h2>Lead not found</h2>'; const reqs=S.requests.filter(r=>r.uid===uid); const d=l.draft;
+  return `<a href="#/admin/leads" class="small muted">← All leads</a><div class="row between" style="margin:10px 0 18px"><div><h2 style="margin:0">${esc(l.name||'(no name yet)')}</h2><div class="muted small">${esc(l.phone||'')}${l.email?` · ${esc(l.email)}`:''} · signed up ${fmtDT(l.signedUpAt)} · source: ${esc(l.source?.utm_source||'—')} · ${pill(l.status)}</div></div>
+    <div class="row">${l.phone?callBtns(l.phone,`Hi${l.name?' '+l.name:''}, this is AESA TECH about your house plan.`):''}${leadStatusControl(l)}</div></div>
+  <div class="wizard"><div class="stack">
+    <div class="card"><h3>Requests</h3>${reqs.length?reqs.map(r=>`<a href="#/admin/requests/${r.requestId}" class="row between small" style="padding:8px 0;border-bottom:1px dashed var(--line)"><span><strong>${r.requestId}</strong> · ${lbl(S.form.bhkOptions,r.requirements.bhk)} · ${esc(r.contact.pincode)}</span>${pill(r.status)}</a>`).join(''):'<p class="muted small" style="margin:0">No submitted request yet.</p>'}</div>
+    ${d?`<div class="card"><h3>Unfinished form <span class="muted small">(step ${d.step} of ${STEPS.length})</span></h3><p class="small muted">Everything the lead has typed so far is saved — useful when you call them.</p><div class="grid grid-2 small"><div><strong>Contact</strong><div class="muted">${esc(d.contact.name||'—')}<br/>${esc(d.contact.phone||'')}<br/>${esc(d.contact.address||'')} ${esc(d.contact.pincode||'')}</div></div><div><strong>Land</strong><div class="muted">${d.land.length&&d.land.width?`${d.land.length} × ${d.land.width} ${d.land.unit}`:'—'}${d.land.facing?` · ${esc(d.land.facing)}`:''}<br/>${d.land.photos.length} photo(s)</div></div><div><strong>Home</strong><div class="muted">${d.requirements.bhk!=null?lbl(S.form.bhkOptions,d.requirements.bhk):'—'}${d.requirements.toilets!=null?` · ${d.requirements.toilets} toilets`:''}${d.requirements.floors!=null?` · ${lbl(S.form.floorOptions,d.requirements.floors)}`:''}</div></div></div></div>`:''}
+    <div class="card"><h3>Call notes <span class="muted small">(private)</span></h3>${(l.notes||[]).map(n=>`<div class="small" style="padding:8px 0;border-bottom:1px dashed var(--line)"><span class="muted">${fmtDT(n.at)}</span><br/>${esc(n.text)}</div>`).join('')||'<p class="muted small" style="margin:0">No notes yet.</p>'}
+      <div class="row" style="margin-top:12px"><input class="input" id="lnote" placeholder="e.g. Called, busy — call back tomorrow" style="flex:1"/><button class="btn btn-dark btn-sm" onclick="leadAddNote('${uid}')">Add</button></div></div></div>
+  <aside class="side stack"><div class="card"><h3>Follow-up</h3><label class="lbl small">Next follow-up date</label><input class="input" type="date" value="${l.nextFollowUpAt?new Date(l.nextFollowUpAt).toISOString().slice(0,10):''}" onchange="S.leads['${uid}'].nextFollowUpAt=this.value?new Date(this.value).getTime():null;save();toast('Follow-up saved')"/><div class="hint">Last contacted: ${l.lastContactedAt?fmtDate(l.lastContactedAt):'never'}</div></div>
+    <div class="card"><h3>Activity</h3><div class="small muted">Signed up ${fmtDT(l.signedUpAt)}<br/>Last seen ${fmtDT(l.lastSeenAt)}<br/>Owner notified ${l.notifiedOwnerAt?fmtDT(l.notifiedOwnerAt):'—'}</div></div></aside></div>`; }
+function leadStatusControl(l){ const next=ADMIN_NEXT[l.status]||[]; if(!next.length) return ''; return `<select class="input" style="width:auto" onchange="leadSetStatus('${l.uid}',this.value)"><option value="">Move to…</option>${next.map(s=>`<option value="${s}">${STATUS[s].l}</option>`).join('')}</select>`; }
+function leadSetStatus(uid,st){ if(!st) return; const l=S.leads[uid]; if(st==='NOT_INTERESTED'){ const why=prompt('Reason (saved as a note):'); if(why===null){ render(); return; } l.notes.push({by:'admin',at:Date.now(),text:'Not interested: '+why}); } l.status=st; if(st==='CONTACTED') l.lastContactedAt=Date.now(); S.requests.filter(r=>r.uid===uid&&r.status!==st).forEach(r=>{ r.status=st; r.timeline.push({status:st,at:Date.now(),by:'admin'}); }); save(); render(); toast(`Lead → ${STATUS[st].l}`); }
+function leadAddNote(uid){ const t=document.getElementById('lnote').value.trim(); if(!t) return; S.leads[uid].notes.push({by:'admin',at:Date.now(),text:t}); save(); render(); }
+
+let reqFilter={q:'',status:''};
+function adminRequests(){ const q=reqFilter.q.toLowerCase(); const rows=S.requests.filter(r=>(!reqFilter.status||r.status===reqFilter.status)&&(!q||r.requestId.toLowerCase().includes(q)||r.contact.name.toLowerCase().includes(q)||r.contact.phone.replace(/\s/g,'').includes(q.replace(/\s/g,''))||r.contact.pincode.includes(q)));
+  return `<div class="row between"><h2 style="margin:0">Requests <span class="muted small">(${S.requests.length})</span></h2><button class="btn btn-ghost btn-sm" onclick="exportCsv()">Export CSV</button></div>
+  <div class="row" style="margin:14px 0"><input class="input" style="max-width:300px" placeholder="Search ID, name, phone, pincode" value="${esc(reqFilter.q)}" oninput="reqFilter.q=this.value;render();const i=document.querySelector('input[placeholder^=Search]');i.focus();i.setSelectionRange(i.value.length,i.value.length)"/><select class="input" style="max-width:220px" onchange="reqFilter.status=this.value;render()"><option value="">All statuses</option>${TRACK.concat(['NOT_INTERESTED']).map(s=>`<option value="${s}" ${reqFilter.status===s?'selected':''}>${STATUS[s].l}</option>`).join('')}</select></div>
+  <div class="card tbl-wrap" style="padding:0"><table class="tbl"><thead><tr><th>Request</th><th>Customer</th><th>Home</th><th>Plot</th><th>Onsite</th><th>Indicative</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td><a href="#/admin/requests/${r.requestId}"><strong>${r.requestId}</strong></a><br/><span class="muted small">${fmtDT(r.submittedAt)}</span></td><td>${esc(r.contact.name)}<br/><span class="muted small">${esc(r.contact.phone)}</span></td><td class="small">${lbl(S.form.bhkOptions,r.requirements.bhk)} · ${lbl(S.form.toiletOptions,r.requirements.toilets)}T · ${lbl(S.form.floorOptions,r.requirements.floors)}</td><td class="small">${(r.land.areaSqft||0).toLocaleString('en-IN')} sq ft · ${esc(r.land.facing)}<br/><span class="muted">${r.contact.pincode}</span></td><td>${r.onsite.requested?'Yes':'—'}</td><td>${r.indicativeQuote?.shown?(r.indicativeQuote.isCustomQuote?'Custom':inr(r.indicativeQuote.total)):'—'}</td><td>${pill(r.status)}</td><td style="white-space:nowrap">${callBtns(r.contact.phone,`Hi ${r.contact.name}, this is AESA TECH about your request ${r.requestId}.`)}</td></tr>`).join('')||'<tr><td colspan="8" class="muted" style="text-align:center;padding:30px">No requests match.</td></tr>'}</tbody></table></div>`; }
+function adminStatusControl(r){ const next=ADMIN_NEXT[r.status]||[]; if(!next.length) return ''; return `<select class="input" style="width:auto" onchange="adminSetStatus('${r.requestId}',this.value)"><option value="">Move to…</option>${next.map(s=>`<option value="${s}">${STATUS[s].l}</option>`).join('')}</select>`; }
+function adminSetStatus(id,st){ if(!st) return; const r=S.requests.find(x=>x.requestId===id); if(st==='DELIVERED'&&!r.deliveryLog.length&&!confirm('No delivery logged yet. Mark as delivered anyway? (Tip: use "Log a delivery" instead.)')){ render(); return; } if(st==='NOT_INTERESTED'){ const why=prompt('Reason (saved as an internal note):'); if(why===null){ render(); return; } r.notes.push({by:'admin',at:Date.now(),text:'Not interested: '+why,visibleToUser:false}); }
+  r.status=st; r.timeline.push({status:st,at:Date.now(),by:'admin'}); const L=S.leads[r.uid]; if(L){ L.status=st; if(st==='CONTACTED') L.lastContactedAt=Date.now(); } save(); render(); toast(`Status → ${STATUS[st].l}. User notified by email (demo).`); }
+function adminLogDelivery(id){ const r=S.requests.find(x=>x.requestId===id); const ch=document.getElementById('dl-ch').value, note=document.getElementById('dl-note').value.trim(), link=document.getElementById('dl-link').value.trim(); if(!note){ toast('Describe what was sent'); return; }
+  r.deliveryLog.push({ id:'dl'+Date.now(), channel:ch, at:Date.now(), note, link, by:'admin' }); if(r.status!=='DELIVERED'&&r.status!=='CLOSED'){ r.status='DELIVERED'; r.timeline.push({status:'DELIVERED',at:Date.now(),by:'admin'}); const L=S.leads[r.uid]; if(L) L.status='DELIVERED'; } save(); render(); toast('Delivery logged. User notified (demo).'); }
+function adminAddNote(id){ const t=document.getElementById('note-text').value.trim(); if(!t) return; const r=S.requests.find(x=>x.requestId===id); r.notes.push({by:'admin',at:Date.now(),text:t,visibleToUser:document.getElementById('note-vis').checked}); save(); render(); }
+function exportCsv(){ const cols=['leadName','phone','email','leadStatus','signedUpAt','lastSeenAt','requestId','submittedAt','requestStatus','pincode','bhk','toilets','floors','addons','onsite','indicative','answers']; const rows=[]; leadsArr().forEach(l=>{ const reqs=S.requests.filter(r=>r.uid===l.uid); if(!reqs.length) rows.push([l.name,l.phone,l.email,l.status,new Date(l.signedUpAt).toISOString(),new Date(l.lastSeenAt).toISOString(),'','','',l.pincode||'','','','','','','','']); reqs.forEach(r=>rows.push([l.name,l.phone,l.email,l.status,new Date(l.signedUpAt).toISOString(),new Date(l.lastSeenAt).toISOString(),r.requestId,new Date(r.submittedAt).toISOString(),r.status,r.contact.pincode,r.requirements.bhk,r.requirements.toilets,r.requirements.floors,r.requirements.addons.join('|'),r.onsite.requested,r.indicativeQuote?.total??'',JSON.stringify(r.requirements.answers||{})])); });
+  const csv=[cols,...rows].map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n'); const a=document.createElement('a'); a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv); a.download='aesa-leads.csv'; a.click(); }
+
+function adminPricing(){ const p=S.pricing; const bhks=active(S.form.bhkOptions); const addons=active(S.form.addons);
+  return `<div class="row between"><h2 style="margin:0">Pricing <span class="muted small">v${p.version}</span></h2><button class="btn btn-primary btn-sm" onclick="savePricing()">Save</button></div>
+  <div class="card" style="margin:14px 0"><label class="opt ${p.showPrices?'on':''}"><input type="checkbox" id="pr-show" ${p.showPrices?'checked':''}/><div><div class="t">Show indicative prices on the website</div><div class="d">When off, users see "Our engineer will call you with a quote" everywhere instead of prices.</div></div></label></div>
+  <div class="grid grid-2"><div class="card"><h3>Flat price per home size</h3><p class="muted small">Leave blank for sizes you quote on the call ("Custom quote").</p>${bhks.map(o=>`<div class="row between" style="margin-bottom:8px"><span class="small">${esc(o.label)}</span><input class="input mini" style="width:130px" type="number" data-flat="${o.value}" value="${p.flat[String(o.value)]??''}" placeholder="Custom quote"/></div>`).join('')}
+    <h3 style="margin-top:18px">Onsite visit fee</h3><div class="row between"><span class="small">Shown only if set</span><input class="input mini" style="width:130px" type="number" id="pr-onsite" value="${p.onsiteVisitFee??''}" placeholder="Not shown"/></div></div>
+  <div class="card"><h3>Add-on prices <span class="muted small">(optional)</span></h3><p class="muted small">Blank = add-on is captured as a requirement but not priced.</p>${addons.map(a=>`<div class="row between" style="margin-bottom:8px"><span class="small">${esc(a.label)}</span><input class="input mini" style="width:130px" type="number" data-addon="${a.code}" value="${p.addons[a.code]??''}" placeholder="Not priced"/></div>`).join('')}
+    <h3 style="margin-top:18px">Disclaimer</h3><textarea class="input" id="pr-disc" rows="3">${esc(p.disclaimer)}</textarea></div></div>`; }
+function savePricing(){ const flat={}; document.querySelectorAll('input[data-flat]').forEach(i=>{ if(i.value!=='') flat[i.dataset.flat]=Number(i.value); }); const ad={}; document.querySelectorAll('input[data-addon]').forEach(i=>{ if(i.value!=='') ad[i.dataset.addon]=Number(i.value); }); const on=document.getElementById('pr-onsite').value;
+  S.pricing={ ...S.pricing, version:S.pricing.version+1, showPrices:document.getElementById('pr-show').checked, flat, addons:ad, onsiteVisitFee:on===''?null:Number(on), disclaimer:document.getElementById('pr-disc').value, updatedAt:Date.now() }; save(); render(); toast(`Pricing saved (v${S.pricing.version}). Submitted requests keep the price they were shown.`); }
+
+/* form builder (config/formOptions) */
+function optList(key,title,hint,isNum){ const list=(S.form[key]||[]).slice().sort((a,b)=>(a.order??0)-(b.order??0));
+  return `<div class="card"><div class="row between"><h3 style="margin:0">${title}</h3><button class="btn btn-ghost btn-sm" onclick="fbAddOption('${key}')">+ Add</button></div><div class="hint" style="margin:4px 0 10px">${hint}</div>
+  ${list.map((o,i)=>`<div class="optrow" data-opt="${key}" data-idx="${i}"><input class="input mini" style="width:70px" data-f="value" value="${esc(o.value)}" ${isNum?'type="number"':''} title="Value"/><input class="input mini" data-f="label" value="${esc(o.label)}" placeholder="Label"/>${key==='addons'?`<input class="input mini" data-f="description" value="${esc(o.description||'')}" placeholder="Description" style="flex:1.4"/>`:''}<label class="check small" title="Active"><input type="checkbox" data-f="active" ${o.active?'checked':''}/></label><button class="iconbtn" onclick="fbMove('${key}',${i},-1)" title="Up">↑</button><button class="iconbtn" onclick="fbMove('${key}',${i},1)" title="Down">↓</button><button class="iconbtn" onclick="fbRemove('${key}',${i})" title="Remove">×</button></div>`).join('')}</div>`; }
+function adminForm(){ const f=S.form; const qs=f.extraQuestions.slice().sort((a,b)=>(a.order??0)-(b.order??0));
+  return `<div class="row between"><h2 style="margin:0">Form builder <span class="muted small">v${f.version}</span></h2><button class="btn btn-primary btn-sm" onclick="saveForm()">Save form</button></div>
+  <p class="muted small">Change what users can pick from, rename options, switch them off, or add your own questions. Steps (Contact → Location → Land → Requirements → Review) stay fixed.</p>
+  <div class="grid grid-2">${optList('bhkOptions','Home size (BHK)','Value is the number of bedrooms (used for pricing).',true)}${optList('toiletOptions','Toilets','',true)}${optList('floorOptions','Floors','Value = number of floors.',true)}${optList('facingOptions','Plot facing','',false)}${optList('styleOptions','Style','Switch all off to hide the question.',false)}${optList('addons','Add-ons / extras','Value is the code used in pricing.',false)}</div>
+  <div class="card" style="margin-top:18px"><div class="row between"><h3 style="margin:0">Photo limits</h3></div><div class="row" style="margin-top:8px"><span class="small">Minimum</span><input class="input mini" style="width:70px" type="number" id="fb-pmin" value="${f.photoMin}"/><span class="small">Maximum</span><input class="input mini" style="width:70px" type="number" id="fb-pmax" value="${f.photoMax}"/></div></div>
+  <div class="row between" style="margin:22px 0 10px"><h3 style="margin:0">Extra questions</h3><button class="btn btn-ghost btn-sm" onclick="fbAddQuestion()">+ Add question</button></div>
+  ${qs.map((q,i)=>`<div class="qcard" data-q="${i}"><div class="qh"><input class="input mini" data-f="label" value="${esc(q.label)}" placeholder="Question" style="flex:2;min-width:200px"/><select class="input mini" data-f="type" style="width:auto">${Object.keys(QTYPES).map(t=>`<option value="${t}" ${q.type===t?'selected':''}>${QTYPES[t]}</option>`).join('')}</select><select class="input mini" data-f="step" style="width:auto"><option value="land" ${q.step==='land'?'selected':''}>Land step</option><option value="requirements" ${q.step!=='land'?'selected':''}>Requirements step</option></select><label class="check small"><input type="checkbox" data-f="required" ${q.required?'checked':''}/> Required</label><label class="check small"><input type="checkbox" data-f="active" ${q.active?'checked':''}/> Active</label><button class="iconbtn" onclick="fbMoveQ(${i},-1)">↑</button><button class="iconbtn" onclick="fbMoveQ(${i},1)">↓</button><button class="iconbtn" onclick="fbRemoveQ(${i})">×</button></div>
+    <div class="grid grid-2" style="gap:10px"><input class="input mini" data-f="helpText" value="${esc(q.helpText||'')}" placeholder="Help text (optional)"/><textarea class="input mini" data-f="options" rows="2" placeholder="Options, one per line (for choice questions)">${esc((q.options||[]).map(o=>o.label).join('\n'))}</textarea></div><div class="hint">ID: ${q.id}</div></div>`).join('')||'<p class="muted small">No extra questions. Add one above.</p>'}`; }
+function collectForm(){ const f=S.form;
+  ['bhkOptions','toiletOptions','floorOptions','facingOptions','styleOptions','addons'].forEach(key=>{ const rows=[...document.querySelectorAll(`.optrow[data-opt="${key}"]`)]; if(!rows.length) return; const isNum=['bhkOptions','toiletOptions','floorOptions'].includes(key);
+    f[key]=rows.map((row,i)=>{ const g=n=>row.querySelector(`[data-f="${n}"]`); const o={ label:g('label').value, active:g('active').checked, order:i }; if(key==='addons'){ o.code=g('value').value.trim().toLowerCase().replace(/\s+/g,'_')||('addon_'+i); o.description=g('description').value; } else { o.value=isNum?Number(g('value').value):g('value').value; } return o; }); });
+  const qrows=[...document.querySelectorAll('.qcard[data-q]')]; if(qrows.length||document.getElementById('fb-pmin')){ const old=f.extraQuestions.slice().sort((a,b)=>(a.order??0)-(b.order??0));
+    f.extraQuestions=qrows.map((row,i)=>{ const g=n=>row.querySelector(`[data-f="${n}"]`); const prev=old[i]||{}; const type=g('type').value; const opts=g('options').value.split('\n').map(s=>s.trim()).filter(Boolean).map(l=>({ value:(prev.options||[]).find(o=>o.label===l)?.value||l.toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,30), label:l }));
+      return { id:prev.id||('q_'+Date.now().toString(36)+i), label:g('label').value, helpText:g('helpText').value, type, step:g('step').value, required:g('required').checked, active:g('active').checked, order:i, options:['single','multi'].includes(type)?opts:[] }; }); }
+  const pmin=document.getElementById('fb-pmin'), pmax=document.getElementById('fb-pmax'); if(pmin){ f.photoMin=Math.max(0,Number(pmin.value)||0); f.photoMax=Math.max(f.photoMin,Number(pmax.value)||f.photoMin); } }
+function fbAddOption(key){ collectForm(); const list=S.form[key]; const isNum=['bhkOptions','toiletOptions','floorOptions'].includes(key); const o={ label:'New option', active:true, order:list.length }; if(key==='addons'){ o.code='new_addon_'+(list.length+1); o.description=''; } else o.value=isNum?(Math.max(0,...list.map(x=>Number(x.value)||0))+1):'new'; list.push(o); save(); render(); }
+function fbRemove(key,i){ collectForm(); S.form[key].sort((a,b)=>a.order-b.order).splice(i,1); save(); render(); }
+function fbMove(key,i,dir){ collectForm(); const list=S.form[key].sort((a,b)=>a.order-b.order); const j=i+dir; if(j<0||j>=list.length) return; [list[i],list[j]]=[list[j],list[i]]; list.forEach((o,k)=>o.order=k); save(); render(); }
+function fbAddQuestion(){ collectForm(); S.form.extraQuestions.push({ id:'q_'+Date.now().toString(36), label:'New question', helpText:'', type:'single', step:'requirements', required:false, active:true, order:S.form.extraQuestions.length, options:[{value:'option_1',label:'Option 1'},{value:'option_2',label:'Option 2'}] }); save(); render(); }
+function fbRemoveQ(i){ collectForm(); S.form.extraQuestions.sort((a,b)=>a.order-b.order).splice(i,1); save(); render(); }
+function fbMoveQ(i,dir){ collectForm(); const list=S.form.extraQuestions.sort((a,b)=>a.order-b.order); const j=i+dir; if(j<0||j>=list.length) return; [list[i],list[j]]=[list[j],list[i]]; list.forEach((o,k)=>o.order=k); save(); render(); }
+function saveForm(){ collectForm(); S.form.version++; S.form.updatedAt=Date.now(); save(); render(); toast(`Form saved (v${S.form.version}). Users see the new form immediately.`); }
+
+function adminPincodes(){ return `<div class="row between"><h2 style="margin:0">Service pincodes</h2><button class="btn btn-ghost btn-sm" onclick="toast('CSV import: columns pincode,city,state (demo)')">Import CSV</button></div>
+  <div class="card" style="margin:14px 0"><div class="grid grid-4" style="gap:10px"><input class="input" id="pc-pin" placeholder="Pincode" maxlength="6"/><input class="input" id="pc-city" placeholder="City"/><input class="input" id="pc-state" placeholder="State"/><button class="btn btn-dark" onclick="addPincode()">Add</button></div></div>
+  <div class="card tbl-wrap" style="padding:0"><table class="tbl"><thead><tr><th>Pincode</th><th>City</th><th>State</th><th>Active</th><th></th></tr></thead><tbody>${S.pincodes.map((p,i)=>`<tr><td><strong>${p.pincode}</strong></td><td>${esc(p.city)}</td><td>${esc(p.state)}</td><td><label class="check"><input type="checkbox" ${p.active?'checked':''} onchange="S.pincodes[${i}].active=this.checked;save();toast('Updated')"/></label></td><td><button class="btn btn-ghost btn-sm" onclick="S.pincodes.splice(${i},1);save();render()">Remove</button></td></tr>`).join('')}</tbody></table></div>`; }
+function addPincode(){ const pin=document.getElementById('pc-pin').value.trim(), city=document.getElementById('pc-city').value.trim(), state=document.getElementById('pc-state').value.trim(); if(!/^[1-9]\d{5}$/.test(pin)||!city){ toast('Enter a valid pincode and city'); return; } if(S.pincodes.some(p=>p.pincode===pin)){ toast('Pincode already exists'); return; } S.pincodes.push({pincode:pin,city,state,active:true,updatedAt:Date.now()}); save(); render(); }
+
+function adminContent(){ const s=S.content.support, t=S.content.thankYou;
+  return `<div class="row between"><h2 style="margin:0">Content &amp; support</h2><button class="btn btn-primary btn-sm" onclick="saveContent()">Save</button></div>
+  <div class="card" style="margin:14px 0"><h3>Help &amp; support contact</h3><div class="grid grid-2">${field('ct-name','Contact person name',`<input class="input" id="ct-name" value="${esc(s.contactName)}"/>`)}${field('ct-phone','Phone',`<input class="input" id="ct-phone" value="${esc(s.phone)}"/>`)}${field('ct-wa','WhatsApp number (digits with country code)',`<input class="input" id="ct-wa" value="${esc(s.whatsapp)}"/>`)}${field('ct-email','Email',`<input class="input" id="ct-email" value="${esc(s.email)}"/>`)}${field('ct-hours','Hours',`<input class="input" id="ct-hours" value="${esc(s.hours)}"/>`)}</div></div>
+  <div class="card" style="margin-bottom:14px"><h3>Thank-you message</h3><div class="grid grid-2">${field('ty-title','Title',`<input class="input" id="ty-title" value="${esc(t.title)}"/>`)}${field('ty-hours','Promised response time (hours)',`<input class="input" id="ty-hours" type="number" value="${t.responseTimeHours}"/>`)}</div>${field('ty-msg','Message',`<textarea class="input" id="ty-msg" rows="3">${esc(t.message)}</textarea>`)}</div>
+  <div class="card" style="margin-bottom:14px"><h3>FAQs <span class="muted small">(one per line: Question | Answer)</span></h3><textarea class="input" id="ct-faqs" rows="6">${esc(S.content.faqs.map(f=>f.q+' | '+f.a).join('\n'))}</textarea></div>
+  <div class="grid grid-2"><div class="card"><h3>Terms &amp; conditions <span class="muted small">(markdown)</span></h3><textarea class="input" id="ct-terms" rows="10">${esc(S.content.terms)}</textarea></div><div class="card"><h3>Privacy policy</h3><textarea class="input" id="ct-privacy" rows="10">${esc(S.content.privacy)}</textarea></div></div>`; }
+function saveContent(){ const g=id=>document.getElementById(id).value; S.content.support={ contactName:g('ct-name'), phone:g('ct-phone'), whatsapp:g('ct-wa').replace(/\D/g,''), email:g('ct-email'), hours:g('ct-hours') }; S.content.thankYou={ title:g('ty-title'), message:g('ty-msg'), responseTimeHours:Number(g('ty-hours'))||24 }; S.content.faqs=g('ct-faqs').split('\n').map(l=>l.split('|')).filter(p=>p.length>=2).map(p=>({q:p[0].trim(),a:p.slice(1).join('|').trim()})); S.content.terms=g('ct-terms'); S.content.privacy=g('ct-privacy'); save(); toast('Content saved'); }
+
+/* ---------- boot ---------- */
+let toastT; function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2800); }
+S = load();
+render();
+</script>
+</body>
+</html>
